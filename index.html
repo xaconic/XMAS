@@ -650,13 +650,13 @@ button{font:inherit}
   function handleNo(){
     noCount++;
     if(noCount===1){
-      choiceText.textContent='OPPS YOU MISSED!';
+      choiceText.textContent='OPPS YOU MISSED! HAHA';
       noButton.classList.add('no-moved-1');
     }else if(noCount===2){
-      choiceText.textContent='WHYY :(( ';
+      choiceText.textContent='WHYYYYYY? :(( ';
       noButton.classList.remove('no-moved-1');noButton.classList.add('no-moved-2');
     }else{
-      choiceText.textContent='YES KANA OH!';
+      choiceText.textContent='YES KANA PLS NAMAN OH';
       noButton.classList.remove('no-moved-2');noButton.classList.add('no-gone');
       choiceActions.classList.add('yes-centered');
       noButton.disabled=true;noButton.setAttribute('aria-hidden','true');
@@ -676,11 +676,13 @@ button{font:inherit}
     layer.classList.add('closing');layer.classList.remove('visible');rustle(.5);
     await wait(780);burst();await wait(120);
     layer.classList.remove('active','closing');layer.setAttribute('aria-hidden','true');
+    farewell.style.removeProperty('display');
     farewell.classList.add('show');farewell.setAttribute('aria-hidden','false');
     closeButton.disabled=false;state='farewell';tone(740,0,.3,.025);tone(988,.08,.4,.02);
   }
   function readAgain(){
     if(state!=='farewell')return;
+    farewell.style.removeProperty('display');
     farewell.classList.remove('show');farewell.setAttribute('aria-hidden','true');
     intro.classList.remove('hidden','leaving');
     openButton.disabled=false;envelope.removeAttribute('aria-disabled');
@@ -689,13 +691,7 @@ button{font:inherit}
   function closeFarewell(){
     if(state!=='farewell')return;
     farewell.classList.remove('show');farewell.setAttribute('aria-hidden','true');
-    farewell.style.transition='opacity .18s ease,transform .18s var(--ease)';
-    farewell.style.opacity='0';
-    farewell.style.transform='scale(.96)';
-    setTimeout(()=>{
-      farewell.style.removeProperty('opacity');farewell.style.removeProperty('transform');
-      farewell.style.removeProperty('transition');
-    },180);
+    farewell.style.display='none';
     intro.classList.remove('hidden','leaving');
     openButton.disabled=false;envelope.removeAttribute('aria-disabled');
     resetChoice();state='closed';

@@ -82,7 +82,7 @@ button{font:inherit}
   font-size:clamp(1.05rem,3.8vw,1.55rem);font-weight:700;text-align:center;
   letter-spacing:.045em;text-shadow:0 3px 18px rgba(0,0,0,.8);
   background:linear-gradient(180deg,transparent,rgba(4,29,23,.78));
-  transition:opacity .55s ease,transform .55s var(--ease)
+  transition:opacity 3s ease,transform 3s var(--ease)
 }
 .song-subtitle.show{opacity:1;transform:translate(-50%,0)}
 .experience{position:relative;z-index:5;display:grid;place-items:center;width:100%;height:100%}
@@ -341,45 +341,29 @@ button{font:inherit}
 }
 .farewell{
   position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:clamp(20px,5vw,60px);text-align:center;opacity:0;pointer-events:none;
+  padding:clamp(18px,4vw,48px);overflow-y:auto;text-align:center;opacity:0;pointer-events:none;
   transform:scale(1.04);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);
-  background:radial-gradient(ellipse at center,rgba(20,97,67,.4),transparent 60%)
+  background:radial-gradient(ellipse at 50% 38%,rgba(170,121,55,.17),transparent 42%)
 }
 .farewell.show{opacity:1;pointer-events:auto;transform:scale(1)}
-.farewell-card{
-  order:2;position:relative;width:min(86vw,350px);max-width:350px;padding:24px 28px;
-  overflow:hidden;color:var(--ink);isolation:isolate;
-  font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;
-  background:
-    radial-gradient(circle at 18% 12%,rgba(255,255,255,.78),transparent 26%),
-    radial-gradient(circle at 82% 86%,rgba(178,139,73,.08),transparent 30%),
-    repeating-linear-gradient(7deg,rgba(72,49,29,.018) 0 1px,transparent 1px 6px),
-    linear-gradient(120deg,#f8efd9,#f2e2c6 52%,#f7ecd5);
-  border:1px solid rgba(177,132,61,.82);
-  box-shadow:0 30px 72px rgba(0,0,0,.62),0 6px 20px rgba(0,0,0,.28)
+.farewell-copy{
+  position:relative;width:min(92vw,660px);margin:0 auto;
+  color:var(--cream);font-family:Baskerville,'Palatino Linotype','Book Antiqua',Palatino,serif;
+  text-align:center
 }
-.farewell-card:before{
-  content:'';position:absolute;inset:11px;z-index:0;pointer-events:none;
-  border:1px solid rgba(179,137,67,.72);
-  box-shadow:inset 0 0 0 4px rgba(248,239,221,.76),inset 0 0 0 5px rgba(179,137,67,.28)
+.farewell h2{
+  margin:.15em 0 .32em;color:var(--gold-light);
+  font-family:Baskerville,'Palatino Linotype','Book Antiqua',Palatino,serif;
+  font-size:clamp(2.4rem,7vw,4.8rem);font-weight:600;letter-spacing:.12em
 }
-.farewell-card:after{
-  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(circle at 12% 28%,rgba(99,66,31,.09) 0 1px,transparent 1.5px),
-    radial-gradient(circle at 86% 72%,rgba(99,66,31,.07) 0 1px,transparent 1.5px);
-  background-size:34px 31px,43px 39px;opacity:.55
+.farewell p{
+  margin:.55em auto;max-width:620px;color:#f7edda;
+  font-size:clamp(.98rem,2.2vw,1.28rem);line-height:1.62
 }
-.paper-corner{position:absolute;z-index:2;width:78px;height:78px;pointer-events:none;color:var(--gold)}
-.paper-corner--tl{left:19px;top:19px}.paper-corner--tr{right:19px;top:19px;transform:rotate(90deg)}
-.paper-corner--br{right:19px;bottom:19px;transform:rotate(180deg)}.paper-corner--bl{left:19px;bottom:19px;transform:rotate(270deg)}
-.paper-corner:before{content:'';position:absolute;left:0;top:0;width:54px;height:54px;border-top:1px solid rgba(201,157,82,.8);border-left:1px solid rgba(201,157,82,.8);border-radius:12px 0 0}
-.paper-corner:after{content:'❧';position:absolute;left:9px;top:5px;color:#4f7455;font-size:2rem;transform:rotate(-35deg)}
-.paper-corner i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1px rgba(104,21,38,.25)}
-.paper-corner i:nth-child(1){left:25px;top:21px}.paper-corner i:nth-child(2){left:38px;top:31px}
-.farewell h2{position:relative;margin:0 0 .45em;color:var(--red);font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;font-size:clamp(2.2rem,7vw,4.5rem);letter-spacing:.08em}
-.farewell p{position:relative;margin:.42em auto;max-width:310px;font-size:clamp(.78rem,1.8vw,.96rem);line-height:1.35}
-.farewell .again{margin-top:.7em;color:var(--red);font-weight:bold;font-size:clamp(.92rem,2vw,1.12rem)}
+.farewell .again{
+  margin-top:.8em;color:var(--gold-light);font-weight:700;
+  font-size:clamp(1.08rem,2.8vw,1.6rem);letter-spacing:.055em
+}
 .farewell .opening-button{margin-top:1.25em}
 .farewell-actions{position:relative;display:flex;justify-content:center;gap:12px;margin-top:1.25em}
 .farewell-actions .opening-button,.farewell-actions .close-button{margin:0}
@@ -392,12 +376,25 @@ button{font:inherit}
   border-color:#efd99a;box-shadow:0 8px 18px rgba(70,18,29,.32),inset 0 0 0 2px rgba(255,255,255,.08)
 }
 .bouquet{
-  order:1;position:relative;width:min(86vw,390px);margin:0 auto 12px;
+  position:relative;width:min(86vw,390px);margin:0 auto 14px;
   filter:drop-shadow(0 10px 10px rgba(76,43,28,.18))
 }
-.bouquet img{display:block;width:100%;height:auto}
-.wreath{position:relative;margin:0 auto 1.1em;color:var(--gold);font-size:clamp(2.5rem,8vw,4.5rem);letter-spacing:.18em;animation:glow 3s ease-in-out infinite}
-.sparkle{position:relative;color:var(--gold);animation:glow 2.8s ease-in-out infinite}
+.bouquet img{
+  display:block;width:100%;height:auto;object-fit:contain;
+  opacity:0;transform:translateY(24px)
+}
+.farewell.show .bouquet img{animation:bouquet-enter .9s var(--ease) forwards}
+.farewell.show .bouquet{animation:bouquet-float 4s ease-in-out .9s infinite alternate}
+.farewell.show .farewell-copy>*{animation:farewell-fade .8s var(--ease) both}
+.farewell.show .farewell-copy h2{animation-delay:.35s}
+.farewell.show .farewell-copy p:nth-of-type(1){animation-delay:.65s}
+.farewell.show .farewell-copy p:nth-of-type(2){animation-delay:.95s}
+.farewell.show .farewell-copy .again{animation-delay:1.25s}
+.farewell.show .farewell-copy .sparkle{animation-delay:1.55s}
+@keyframes bouquet-enter{to{opacity:1;transform:translateY(0)}}
+@keyframes bouquet-float{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@keyframes farewell-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.sparkle{position:relative;color:var(--gold-light);animation:glow 2.8s ease-in-out infinite}
 @keyframes glow{50%{opacity:.45;transform:scale(1.06)}}
 @media(max-width:600px){
   .ornament{transform:scale(.75)}
@@ -412,21 +409,13 @@ button{font:inherit}
   .corner--bl{transform:scale(.82) rotate(270deg);transform-origin:bottom left}
   .bottom-ornament{min-height:20px}
   .letter-composition{gap:16px}
-  .farewell-card{
-    width:min(82vw,310px);max-width:310px;padding:20px 22px;
-    max-height:calc(100dvh - 32px);overflow-y:auto
-  }
-  .farewell h2{margin-bottom:.22em;font-size:clamp(1.65rem,8vw,2.35rem)}
-  .farewell p{margin:.28em auto;font-size:clamp(.68rem,3.2vw,.82rem);line-height:1.28}
-  .farewell .again{margin-top:.7em;font-size:clamp(.82rem,4vw,1rem)}
-  .wreath{margin-bottom:.7em;font-size:clamp(2rem,9vw,3rem)}
+  .farewell-copy{width:min(92vw,560px)}
+  .farewell h2{margin:.12em 0 .28em;font-size:clamp(2rem,10vw,3.1rem)}
+  .farewell p{margin:.42em auto;font-size:clamp(.82rem,3.8vw,.98rem);line-height:1.48}
+  .farewell .again{margin-top:.65em;font-size:clamp(.96rem,4.5vw,1.18rem)}
   .farewell-actions{gap:8px;margin-top:.9em}
   .farewell-actions .opening-button,.farewell-actions .close-button{padding:9px 13px;font-size:.57rem}
-  .bouquet{width:min(78vw,275px);margin:0 auto 8px}
-  .paper-corner{transform:scale(.74);transform-origin:top left}
-  .paper-corner--tr{transform:scale(.74) rotate(90deg);transform-origin:top right}
-  .paper-corner--br{transform:scale(.74) rotate(180deg);transform-origin:bottom right}
-  .paper-corner--bl{transform:scale(.74) rotate(270deg);transform-origin:bottom left}
+  .bouquet{width:min(78vw,275px);margin:0 auto 10px}
 }
 @media(max-height:520px){
   .letter-card{height:min(82dvh,344px);padding:18px 22px}
@@ -454,7 +443,7 @@ button{font:inherit}
 <button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute sound effects" aria-pressed="true">♪</button>
 <div class="song-subtitle" id="songSubtitle" aria-live="polite"></div>
 <section class="experience" aria-label="Christmas letter greeting card">
-<div class="christmas-splash" aria-hidden="true"><span>HI, KAMUSTA?</span><span>NAMAMASKO</span><span>PO</span></div>
+<div class="christmas-splash" aria-hidden="true"><span>HI, KAMUSTA?</span><span>HAPPY PASKO</span><span> HEHEH</span></div>
 <div class="intro" id="intro">
   <div class="intro-content">
     <p class="eyebrow">A Little Christmas Message for You...</p>
@@ -498,12 +487,8 @@ button{font:inherit}
   <div class="bouquet" aria-label="A cute ube flower bouquet" role="img">
     <img src="ube-bouquet.png" alt="Purple ube flower bouquet">
   </div>
-  <div class="farewell-card">
-    <span class="paper-corner paper-corner--tl" aria-hidden="true"><i></i><i></i></span>
-    <span class="paper-corner paper-corner--tr" aria-hidden="true"><i></i><i></i></span>
-    <span class="paper-corner paper-corner--br" aria-hidden="true"><i></i><i></i></span>
-    <span class="paper-corner paper-corner--bl" aria-hidden="true"><i></i><i></i></span>
-    <div class="wreath">❧ ✦ ❧</div><h2>THANK YOU!</h2>
+  <div class="farewell-copy">
+    <h2>THANK YOU!</h2>
     <p>Thank you for taking a little time to open this Christmas surprise.</p>
     <p>May your days be filled with love, laughter, happiness, and beautiful memories.</p>
     <p class="again">MERRY CHRISTMAS AGAIN! ❤️</p><div class="sparkle">✦ ✧ ✦</div>
@@ -561,8 +546,8 @@ button{font:inherit}
   }
   function syncSubtitle(){
     const t=backgroundMusic.currentTime;
-    const show=(t>=36&&t<45)||(t>=74&&t<83)||(t>=126&&t<135)||(t>=178&&t<188)||(t>=198&&t<208);
-    songSubtitle.textContent=show?'ALL I WANT FOR CHRISTMAS IS YOU':'';
+    const show=t>=49&&t<57;
+    songSubtitle.textContent=show?'YOU':'';
     songSubtitle.classList.toggle('show',show);
   }
   async function openLetter(){

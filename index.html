@@ -540,6 +540,7 @@ button{font:inherit}
   function burst(){sparkle.classList.remove('show');void sparkle.offsetWidth;sparkle.classList.add('show')}
   function startMusic(){
     backgroundMusic.volume=.32;
+    backgroundMusic.muted=true;
     backgroundMusic.play().catch(error=>console.error('Unable to play background music:',error));
     backgroundMusic.removeEventListener('timeupdate',syncSubtitle);
     backgroundMusic.addEventListener('timeupdate',syncSubtitle);
@@ -550,10 +551,13 @@ button{font:inherit}
     songSubtitle.textContent=show?'YOU':'';
     songSubtitle.classList.toggle('show',show);
   }
+  function enableMusicOnInteraction(){
+    if(!soundOn)return;
+    backgroundMusic.muted=false;
+  }
   async function openLetter(){
     if(state!=='closed')return;
     state='opening';openButton.disabled=true;envelope.setAttribute('aria-disabled','true');
-    startMusic();
     intro.classList.add('leaving');rustle(.24);tone(110,0,.13,.03);
     await wait(560);burst();await wait(40);
     layer.classList.add('active');layer.setAttribute('aria-hidden','false');
@@ -625,6 +629,8 @@ button{font:inherit}
     openButton.disabled=false;envelope.removeAttribute('aria-disabled');
     resetChoice();state='closed';
   }
+  startMusic();
+  document.addEventListener('pointerdown',enableMusicOnInteraction,{once:true});
   openButton.addEventListener('click',chooseYes);
   noButton.addEventListener('click',handleNo);
   envelope.addEventListener('pointerdown',beginHold);

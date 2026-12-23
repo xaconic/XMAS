@@ -667,7 +667,7 @@ button{font:inherit}
     if(state!=='open')return;
     state='closing';closeButton.disabled=true;
     layer.classList.add('closing');layer.classList.remove('visible');rustle(.5);
-    await wait(780);burst();await wait(120);
+    await wait(1300);burst();await wait(200);
     layer.classList.remove('active','closing');layer.setAttribute('aria-hidden','true');
     farewell.style.removeProperty('display');
     farewell.classList.add('show');farewell.setAttribute('aria-hidden','false');

@@ -168,6 +168,18 @@ button{font:inherit}
 .choice-actions.yes-centered .opening-button{
   left:50%;transform:translateX(-50%)
 }
+.choice-prompt.hold-mode .choice-text{
+  animation:hold-text-pulse 1s ease-in-out infinite
+}
+.choice-prompt.hold-mode .choice-actions{opacity:0;pointer-events:none;transform:scale(.8)}
+.choice-prompt.hold-mode .choice-actions{transition:opacity .35s ease,transform .35s var(--ease)}
+.choice-prompt.hold-mode{
+  transition:transform .35s var(--ease)
+}
+@keyframes hold-text-pulse{
+  0%,100%{opacity:.72;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.06)}
+}
 .choice-actions.yes-centered .opening-button.yes-wants{
   animation:yes-wants-centered 1s ease-in-out infinite
 }
@@ -317,14 +329,14 @@ button{font:inherit}
   outline:2px solid var(--gold-light);outline-offset:3px
 }
 .farewell{
-  position:absolute;inset:0;z-index:25;display:grid;place-items:center;
+  position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:clamp(20px,5vw,60px);text-align:center;opacity:0;pointer-events:none;
   transform:scale(1.04);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);
   background:radial-gradient(ellipse at center,rgba(20,97,67,.4),transparent 60%)
 }
 .farewell.show{opacity:1;pointer-events:auto;transform:scale(1)}
 .farewell-card{
-  position:relative;width:min(86vw,560px);max-width:560px;padding:clamp(38px,6vw,64px) clamp(30px,6vw,60px);
+  order:2;position:relative;width:min(86vw,350px);max-width:350px;padding:24px 28px;
   overflow:hidden;color:var(--ink);isolation:isolate;
   font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;
   background:
@@ -355,13 +367,21 @@ button{font:inherit}
 .paper-corner i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1px rgba(104,21,38,.25)}
 .paper-corner i:nth-child(1){left:25px;top:21px}.paper-corner i:nth-child(2){left:38px;top:31px}
 .farewell h2{position:relative;margin:0 0 .45em;color:var(--red);font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;font-size:clamp(2.2rem,7vw,4.5rem);letter-spacing:.08em}
-.farewell p{position:relative;margin:.55em auto;max-width:540px;font-size:clamp(.9rem,2.2vw,1.25rem);line-height:1.55}
-.farewell .again{margin-top:1em;color:var(--red);font-weight:bold;font-size:clamp(1.05rem,2.8vw,1.55rem)}
+.farewell p{position:relative;margin:.42em auto;max-width:310px;font-size:clamp(.78rem,1.8vw,.96rem);line-height:1.35}
+.farewell .again{margin-top:.7em;color:var(--red);font-weight:bold;font-size:clamp(.92rem,2vw,1.12rem)}
 .farewell .opening-button{margin-top:1.25em}
 .farewell-actions{position:relative;display:flex;justify-content:center;gap:12px;margin-top:1.25em}
 .farewell-actions .opening-button,.farewell-actions .close-button{margin:0}
+.farewell-actions .opening-button{
+  color:#4a2817;background:linear-gradient(145deg,#f5dfa1,#c99d52);
+  border-color:#fff0b8;box-shadow:0 8px 18px rgba(98,55,26,.28),inset 0 0 0 2px rgba(255,255,255,.22)
+}
+.farewell-actions .close-button{
+  background:linear-gradient(145deg,#ad3450,#681526);
+  border-color:#efd99a;box-shadow:0 8px 18px rgba(70,18,29,.32),inset 0 0 0 2px rgba(255,255,255,.08)
+}
 .bouquet{
-  position:relative;width:min(100%,300px);margin:14px auto 0;
+  order:1;position:relative;width:min(86vw,390px);margin:0 auto 12px;
   filter:drop-shadow(0 10px 10px rgba(76,43,28,.18))
 }
 .bouquet img{display:block;width:100%;height:auto}
@@ -382,16 +402,16 @@ button{font:inherit}
   .bottom-ornament{min-height:20px}
   .letter-composition{gap:16px}
   .farewell-card{
-    width:min(86vw,360px);max-width:360px;padding:34px 22px;
+    width:min(82vw,310px);max-width:310px;padding:20px 22px;
     max-height:calc(100dvh - 32px);overflow-y:auto
   }
-  .farewell h2{margin-bottom:.32em;font-size:clamp(2rem,10vw,3rem)}
-  .farewell p{margin:.42em auto;font-size:clamp(.76rem,3.7vw,.92rem);line-height:1.42}
+  .farewell h2{margin-bottom:.22em;font-size:clamp(1.65rem,8vw,2.35rem)}
+  .farewell p{margin:.28em auto;font-size:clamp(.68rem,3.2vw,.82rem);line-height:1.28}
   .farewell .again{margin-top:.7em;font-size:clamp(.82rem,4vw,1rem)}
   .wreath{margin-bottom:.7em;font-size:clamp(2rem,9vw,3rem)}
   .farewell-actions{gap:8px;margin-top:.9em}
   .farewell-actions .opening-button,.farewell-actions .close-button{padding:9px 13px;font-size:.57rem}
-  .bouquet{width:min(72vw,230px);margin-top:10px}
+  .bouquet{width:min(78vw,275px);margin:0 auto 8px}
   .paper-corner{transform:scale(.74);transform-origin:top left}
   .paper-corner--tr{transform:scale(.74) rotate(90deg);transform-origin:top right}
   .paper-corner--br{transform:scale(.74) rotate(180deg);transform-origin:bottom right}
@@ -463,6 +483,9 @@ button{font:inherit}
   </div>
 </div>
 <div class="farewell" id="farewell" aria-hidden="true">
+  <div class="bouquet" aria-label="A cute ube flower bouquet" role="img">
+    <img src="ube-bouquet.png" alt="Purple ube flower bouquet">
+  </div>
   <div class="farewell-card">
     <span class="paper-corner paper-corner--tl" aria-hidden="true"><i></i><i></i></span>
     <span class="paper-corner paper-corner--tr" aria-hidden="true"><i></i><i></i></span>
@@ -476,9 +499,6 @@ button{font:inherit}
       <button class="opening-button" id="readAgainButton" type="button">Read Again</button>
       <button class="close-button" id="farewellCloseButton" type="button">Close Letter</button>
     </div>
-    <div class="bouquet" aria-label="A cute ube flower bouquet" role="img">
-      <img src="ube-bouquet.png" alt="Purple ube flower bouquet">
-    </div>
   </div>
 </div>
 </section>
@@ -490,6 +510,7 @@ button{font:inherit}
     sparkle=$('sparkleEffect'),layer=$('letterLayer'),card=$('letterCard'),
     closeButton=$('closeButton'),farewell=$('farewell'),readAgainButton=$('readAgainButton'),
     noButton=$('noButton'),choiceText=$('choiceText'),choiceActions=$('choiceActions'),
+    choicePrompt=$('choicePrompt'),
     farewellCloseButton=$('farewellCloseButton'),
     soundToggle=$('soundToggle'),backgroundMusic=$('backgroundMusic'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -538,16 +559,19 @@ button{font:inherit}
   function beginHold(){
     if(state!=='closed')return;
     clearTimeout(holdTimer);envelope.classList.add('holding');
+    choiceText.textContent='KEEP HOLDING...';
     holdTimer=setTimeout(()=>{clearHold();openLetter()},850);
   }
   function clearHold(){
     clearTimeout(holdTimer);envelope.classList.remove('holding');
+    if(choicePrompt.classList.contains('hold-mode'))choiceText.textContent='HOLD THE ENVELOPE TO OPEN!';
   }
   function resetChoice(){
     noCount=0;choiceText.textContent='DO YOU WANT TO OPEN THIS?';
     noButton.classList.remove('no-moved-1','no-moved-2','no-gone');
     choiceActions.classList.remove('yes-centered');
     noButton.disabled=false;noButton.setAttribute('aria-hidden','false');
+    choicePrompt.classList.remove('hold-mode');
     openButton.classList.remove('yes-wants');
   }
   function handleNo(){
@@ -565,6 +589,13 @@ button{font:inherit}
       noButton.disabled=true;noButton.setAttribute('aria-hidden','true');
       openButton.classList.add('yes-wants');
     }
+  }
+  function chooseYes(){
+    if(state!=='closed')return;
+    choiceText.textContent='HOLD THE ENVELOPE TO OPEN!';
+    choicePrompt.classList.add('hold-mode');
+    envelope.setAttribute('aria-label','Hold the envelope to open your Christmas letter');
+    envelope.focus({preventScroll:true});
   }
   async function closeLetter(){
     if(state!=='open')return;
@@ -589,14 +620,17 @@ button{font:inherit}
     openButton.disabled=false;envelope.removeAttribute('aria-disabled');
     resetChoice();state='closed';
   }
-  openButton.addEventListener('click',openLetter);
+  openButton.addEventListener('click',chooseYes);
   noButton.addEventListener('click',handleNo);
   envelope.addEventListener('pointerdown',beginHold);
   envelope.addEventListener('pointerup',clearHold);
   envelope.addEventListener('pointerleave',clearHold);
   envelope.addEventListener('pointercancel',clearHold);
   envelope.addEventListener('keydown',e=>{
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();beginHold()}
+  });
+  envelope.addEventListener('keyup',e=>{
+    if(e.key==='Enter'||e.key===' ')clearHold();
   });
   closeButton.addEventListener('click',closeLetter);
   readAgainButton.addEventListener('click',readAgain);

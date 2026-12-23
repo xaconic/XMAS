@@ -661,17 +661,76 @@
 
     .envelope {
       position: relative;
+      z-index: 2;
       width: 330px;
       height: 218px;
       cursor: pointer;
       animation: envelope-float 4.2s ease-in-out infinite;
-      filter: drop-shadow(0 25px 25px rgba(3, 20, 14, 0.25));
       transform-style: preserve-3d;
     }
 
+    .envelope::before,
+    .envelope::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .envelope-side-right,
+    .envelope-side-bottom {
+      position: absolute;
+      z-index: -2;
+      pointer-events: none;
+      background: #681421;
+      box-shadow: inset 0 0 12px rgba(3,20,14,.22);
+    }
+
+    .envelope-side-right {
+      top: 8px;
+      right: -24px;
+      width: 24px;
+      height: calc(100% - 16px);
+      transform-origin: left center;
+      transform: translateZ(-18px) rotateY(90deg);
+    }
+
+    .envelope-side-bottom {
+      left: 8px;
+      top: calc(100% - 8px);
+      width: calc(100% - 16px);
+      height: 24px;
+      transform-origin: center top;
+      transform: translateZ(-18px) rotateX(-90deg);
+    }
+
+    .envelope::before {
+      z-index: -1;
+      inset: 10px -15px -18px 10px;
+      border: 2px solid rgba(214, 179, 106, 0.22);
+      border-radius: 7px;
+      background: #681421;
+      box-shadow: 10px 13px 24px rgba(3,20,14,.34);
+      transform: translateZ(-22px);
+    }
+
+    .envelope::after {
+      z-index: -1;
+      top: 100%;
+      left: 8px;
+      width: calc(100% - 16px);
+      height: 12px;
+      background: #681421;
+      transform-origin: top center;
+      transform: translateZ(-10px) rotateX(-90deg);
+    }
+
     @keyframes envelope-float {
-      0%, 100% { transform: translateY(0) rotate(-1deg); }
-      50% { transform: translateY(-12px) rotate(1deg); }
+      0%, 100% {
+        transform: translateY(0) rotateX(8deg) rotateY(-12deg) rotateZ(-1deg);
+      }
+      50% {
+        transform: translateY(-12px) rotateX(5deg) rotateY(10deg) rotateZ(1deg);
+      }
     }
 
     .envelope-back,
@@ -693,6 +752,7 @@
       box-shadow:
         inset 0 0 34px rgba(60, 7, 17, 0.24),
         inset 0 -15px 24px rgba(60, 7, 17, 0.12);
+      transform: translateZ(-2px);
     }
 
     .fold-left,
@@ -701,6 +761,7 @@
       z-index: 3;
       border: 0;
       filter: drop-shadow(0 2px 2px rgba(60,7,17,.14));
+      transform: translateZ(2px);
     }
 
     .fold-left {
@@ -720,6 +781,7 @@
         linear-gradient(165deg, rgba(255,255,255,.055), transparent 35%),
         #982136;
       box-shadow: inset 0 11px 18px rgba(60,7,17,.12);
+      transform: translateZ(4px);
     }
 
     .envelope-pocket {
@@ -729,6 +791,7 @@
       background: transparent;
       box-shadow: inset 0 -10px 18px rgba(60,7,17,.16);
       pointer-events: none;
+      transform: translateZ(5px);
     }
 
     .envelope-flap {
@@ -740,6 +803,7 @@
       height: 66%;
       transform-origin: 50% 0;
       transform-style: preserve-3d;
+      transform: translateZ(7px);
       transition: transform 1.6s cubic-bezier(.22,1,.36,1);
       will-change: transform;
     }
@@ -837,7 +901,7 @@
     }
 
     .envelope.flap-open .envelope-flap {
-      transform: rotateX(-180deg);
+      transform: translateZ(7px) rotateX(-180deg);
       z-index: 1;
     }
 
@@ -1051,8 +1115,9 @@
       -webkit-overflow-scrolling: touch;
       transform-style: preserve-3d;
       transform:
-        rotateX(var(--tilt-x, 0deg))
-        rotateY(var(--tilt-y, 0deg));
+        rotateX(calc(var(--tilt-x, 0deg) + 7deg))
+        rotateY(calc(var(--tilt-y, 0deg) - 9deg))
+        translateZ(0);
       transition: transform 0.18s ease-out, box-shadow 0.25s ease;
       will-change: transform;
     }
@@ -1069,14 +1134,40 @@
 
     .card-depth {
       position: absolute;
-      z-index: -1;
+      z-index: 0;
       inset: 8px -7px -10px 8px;
       border: 1px solid rgba(214, 179, 106, 0.22);
       border-radius: 4px;
       background: #CDB07E;
       box-shadow: 9px 12px 22px rgba(3, 20, 14, 0.22);
-      transform: translateZ(-22px);
+      transform: translateZ(-24px) translate(15px, 17px);
       pointer-events: none;
+    }
+
+    .card-edge {
+      position: absolute;
+      z-index: 1;
+      background: linear-gradient(135deg, #B79654, #87652E);
+      pointer-events: none;
+      box-shadow: 0 4px 10px rgba(3,20,14,.18);
+    }
+
+    .card-edge-right {
+      top: 8px;
+      right: -23px;
+      width: 24px;
+      height: calc(100% - 16px);
+      transform-origin: left center;
+      transform: translateZ(-13px) rotateY(90deg);
+    }
+
+    .card-edge-bottom {
+      left: 8px;
+      bottom: -23px;
+      width: calc(100% - 16px);
+      height: 24px;
+      transform-origin: center top;
+      transform: translateZ(-13px) rotateX(-90deg);
     }
 
     .card-sheen {
@@ -1532,6 +1623,8 @@
           <div class="envelope-wrap">
             <div class="envelope-glow" aria-hidden="true"></div>
             <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your Christmas letter">
+              <div class="envelope-side-right" aria-hidden="true"></div>
+              <div class="envelope-side-bottom" aria-hidden="true"></div>
               <div class="envelope-back"></div>
               <div class="fold-left"></div>
               <div class="fold-right"></div>
@@ -1553,6 +1646,8 @@
         <div class="pocket-mask" aria-hidden="true"></div>
         <article class="letter-card" id="letterCard">
           <span class="card-depth" aria-hidden="true"></span>
+          <span class="card-edge card-edge-right" aria-hidden="true"></span>
+          <span class="card-edge card-edge-bottom" aria-hidden="true"></span>
           <span class="card-sheen" aria-hidden="true"></span>
           <span class="letter-ribbon" aria-hidden="true"></span>
           <span class="corner top-left" aria-hidden="true">❧</span>

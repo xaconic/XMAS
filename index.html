@@ -165,6 +165,12 @@ button{font:inherit}
   transition:transform .45s var(--ease),opacity .35s ease,background .2s
 }
 .choice-actions .opening-button{left:22px}
+.choice-actions.yes-centered .opening-button{
+  left:50%;transform:translateX(-50%)
+}
+.choice-actions.yes-centered .opening-button.yes-wants{
+  animation:yes-wants-centered 1s ease-in-out infinite
+}
 .choice-actions .no-button{
   right:22px;border:1px solid rgba(239,217,154,.75);border-radius:999px;
   color:var(--cream);background:rgba(104,21,38,.92);font:700 .72rem Arial,sans-serif;
@@ -184,6 +190,10 @@ button{font:inherit}
 @keyframes yes-wants{
   0%,100%{transform:scale(1);box-shadow:0 9px 25px rgba(0,0,0,.25)}
   50%{transform:scale(1.13);box-shadow:0 0 0 7px rgba(239,217,154,.14),0 12px 28px rgba(0,0,0,.35)}
+}
+@keyframes yes-wants-centered{
+  0%,100%{transform:translateX(-50%) scale(1);box-shadow:0 9px 25px rgba(0,0,0,.25)}
+  50%{transform:translateX(-50%) scale(1.13);box-shadow:0 0 0 7px rgba(239,217,154,.14),0 12px 28px rgba(0,0,0,.35)}
 }
 .sparkle-effect{
   position:absolute;z-index:19;left:50%;top:50%;width:10px;height:10px;
@@ -421,7 +431,7 @@ button{font:inherit}
     </div>
     <div class="choice-prompt" id="choicePrompt">
       <p class="choice-text" id="choiceText" aria-live="polite">DO YOU WANT TO OPEN THIS?</p>
-      <div class="choice-actions">
+      <div class="choice-actions" id="choiceActions">
         <button class="opening-button" id="openButton" type="button">YES</button>
         <button class="no-button" id="noButton" type="button">NO</button>
       </div>
@@ -479,7 +489,7 @@ button{font:inherit}
   const intro=$('intro'),envelope=$('envelope'),openButton=$('openButton'),
     sparkle=$('sparkleEffect'),layer=$('letterLayer'),card=$('letterCard'),
     closeButton=$('closeButton'),farewell=$('farewell'),readAgainButton=$('readAgainButton'),
-    noButton=$('noButton'),choiceText=$('choiceText'),
+    noButton=$('noButton'),choiceText=$('choiceText'),choiceActions=$('choiceActions'),
     farewellCloseButton=$('farewellCloseButton'),
     soundToggle=$('soundToggle'),backgroundMusic=$('backgroundMusic'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -536,6 +546,7 @@ button{font:inherit}
   function resetChoice(){
     noCount=0;choiceText.textContent='DO YOU WANT TO OPEN THIS?';
     noButton.classList.remove('no-moved-1','no-moved-2','no-gone');
+    choiceActions.classList.remove('yes-centered');
     noButton.disabled=false;noButton.setAttribute('aria-hidden','false');
     openButton.classList.remove('yes-wants');
   }
@@ -548,8 +559,9 @@ button{font:inherit}
       choiceText.textContent='WHYY :(( ';
       noButton.classList.remove('no-moved-1');noButton.classList.add('no-moved-2');
     }else{
-      choiceText.textContent='ONLY YES NOW!';
+      choiceText.textContent='YES KANA OH!';
       noButton.classList.remove('no-moved-2');noButton.classList.add('no-gone');
+      choiceActions.classList.add('yes-centered');
       noButton.disabled=true;noButton.setAttribute('aria-hidden','true');
       openButton.classList.add('yes-wants');
     }

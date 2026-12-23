@@ -75,12 +75,13 @@ button{font:inherit}
 }
 .sound-toggle:hover{transform:scale(1.06);background:rgba(10,64,48,.92)}
 .song-subtitle{
-  position:absolute;left:50%;bottom:clamp(60px,10vh,96px);z-index:32;
-  width:min(88vw,620px);padding:8px 18px;
+  position:absolute;left:50%;bottom:0;z-index:32;
+  width:100%;padding:10px 18px 18px;
   opacity:0;pointer-events:none;transform:translate(-50%,12px);
   color:var(--gold-light);font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;
   font-size:clamp(1.05rem,3.8vw,1.55rem);font-weight:700;text-align:center;
   letter-spacing:.045em;text-shadow:0 3px 18px rgba(0,0,0,.8);
+  background:linear-gradient(180deg,transparent,rgba(4,29,23,.78));
   transition:opacity .55s ease,transform .55s var(--ease)
 }
 .song-subtitle.show{opacity:1;transform:translate(-50%,0)}

@@ -684,27 +684,14 @@ button{font:inherit}
   }
   function closeFarewell(){
     if(state!=='farewell')return;
-    state='returning';farewellCloseButton.disabled=true;
-    farewell.style.transition='opacity .15s ease,transform .15s var(--ease)';
-    farewell.style.opacity='0';farewell.style.transform='scale(.98)';
+    state='closed';farewellCloseButton.disabled=true;
+    farewell.classList.remove('show');farewell.setAttribute('aria-hidden','true');
+    farewell.style.display='none';
     intro.classList.remove('hidden','leaving');
-    intro.style.opacity='0';intro.style.transform='scale(.98)';
-    setTimeout(()=>{
-      farewell.classList.remove('show');farewell.setAttribute('aria-hidden','true');
-      farewell.style.removeProperty('display');farewell.style.removeProperty('opacity');
-      farewell.style.removeProperty('transform');farewell.style.removeProperty('transition');
-      intro.style.transition='opacity .15s ease,transform .15s var(--ease)';
-      requestAnimationFrame(()=>{
-        intro.style.opacity='1';intro.style.transform='scale(1)';
-      });
-    },150);
-    setTimeout(()=>{
-      intro.style.removeProperty('opacity');intro.style.removeProperty('transform');
-      intro.style.removeProperty('transition');
-      introHeading.textContent='A LITTLE CHRISTMAS SURPRISE FOR YOU...';
-      openButton.disabled=false;envelope.removeAttribute('aria-disabled');
-      farewellCloseButton.disabled=false;resetChoice();state='closed';
-    },300);
+    intro.style.removeProperty('opacity');intro.style.removeProperty('transform');
+    intro.style.removeProperty('transition');introHeading.textContent='A LITTLE CHRISTMAS SURPRISE FOR YOU...';
+    openButton.disabled=false;envelope.removeAttribute('aria-disabled');
+    resetChoice();farewellCloseButton.disabled=false;
   }
   startMusic();
   document.addEventListener('pointerdown',enableMusicOnInteraction,{once:true});

@@ -74,6 +74,16 @@ button{font:inherit}
   transition:transform .2s,background .2s
 }
 .sound-toggle:hover{transform:scale(1.06);background:rgba(10,64,48,.92)}
+.song-subtitle{
+  position:absolute;left:50%;bottom:clamp(60px,10vh,96px);z-index:32;
+  width:min(88vw,620px);padding:8px 18px;
+  opacity:0;pointer-events:none;transform:translate(-50%,12px);
+  color:var(--gold-light);font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;
+  font-size:clamp(1.05rem,3.8vw,1.55rem);font-weight:700;text-align:center;
+  letter-spacing:.045em;text-shadow:0 3px 18px rgba(0,0,0,.8);
+  transition:opacity .55s ease,transform .55s var(--ease)
+}
+.song-subtitle.show{opacity:1;transform:translate(-50%,0)}
 .experience{position:relative;z-index:5;display:grid;place-items:center;width:100%;height:100%}
 .intro{
   position:absolute;inset:0;display:grid;place-items:center;
@@ -441,8 +451,9 @@ button{font:inherit}
 <div class="ornament gold" aria-hidden="true"></div><div class="ornament red" aria-hidden="true"></div>
 <div class="snow" id="snow" aria-hidden="true"></div><div class="stars" id="stars" aria-hidden="true"></div>
 <button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute sound effects" aria-pressed="true">♪</button>
+<div class="song-subtitle" id="songSubtitle" aria-live="polite"></div>
 <section class="experience" aria-label="Christmas letter greeting card">
-<div class="christmas-splash" aria-hidden="true"><span>HI</span><span>NAMAMASKO</span><span>PO</span></div>
+<div class="christmas-splash" aria-hidden="true"><span>HI, KAMUSTA?</span><span>NAMAMASKO</span><span>PO</span></div>
 <div class="intro" id="intro">
   <div class="intro-content">
     <p class="eyebrow">A Little Christmas Message for You...</p>
@@ -512,7 +523,7 @@ button{font:inherit}
     noButton=$('noButton'),choiceText=$('choiceText'),choiceActions=$('choiceActions'),
     choicePrompt=$('choicePrompt'),
     farewellCloseButton=$('farewellCloseButton'),
-    soundToggle=$('soundToggle'),backgroundMusic=$('backgroundMusic'),
+    soundToggle=$('soundToggle'),backgroundMusic=$('backgroundMusic'),songSubtitle=$('songSubtitle'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let state='closed',soundOn=true,audio,noCount=0;
   let holdTimer;
@@ -544,6 +555,14 @@ button{font:inherit}
   function startMusic(){
     backgroundMusic.volume=.32;
     backgroundMusic.play().catch(error=>console.error('Unable to play background music:',error));
+    backgroundMusic.removeEventListener('timeupdate',syncSubtitle);
+    backgroundMusic.addEventListener('timeupdate',syncSubtitle);
+  }
+  function syncSubtitle(){
+    const t=backgroundMusic.currentTime;
+    const show=(t>=36&&t<45)||(t>=74&&t<83)||(t>=126&&t<135)||(t>=178&&t<188)||(t>=198&&t<208);
+    songSubtitle.textContent=show?'ALL I WANT FOR CHRISTMAS IS YOU':'';
+    songSubtitle.classList.toggle('show',show);
   }
   async function openLetter(){
     if(state!=='closed')return;

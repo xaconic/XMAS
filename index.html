@@ -985,11 +985,13 @@
     .letter-stage.emerging {
       clip-path: inset(34% 30% 34% 30% round 10px);
       transition: clip-path 0.01ms linear;
+      pointer-events: none;
     }
 
     .letter-stage.presenting {
       clip-path: inset(0);
       transition: clip-path 1s cubic-bezier(.22,1,.36,1);
+      pointer-events: none;
     }
 
     .letter-stage.complete {
@@ -1043,14 +1045,20 @@
 
     .letter-stage.emerging .letter-card {
       animation: letter-emerge 1.8s cubic-bezier(.22,1,.36,1) both;
+      overflow: hidden;
+      touch-action: none;
     }
 
     .letter-stage.presenting .letter-card {
       animation: letter-present 1s cubic-bezier(.22,1,.36,1) both;
+      overflow: hidden;
+      touch-action: none;
     }
 
     .letter-stage.complete .letter-card {
       animation: none;
+      overflow-y: auto;
+      touch-action: pan-y;
     }
 
     @keyframes letter-emerge {
@@ -1991,6 +1999,9 @@
                   intro.classList.add("hidden");
                   letterCard.style.animation = "none";
                   letterCard.scrollTop = 0;
+                  window.requestAnimationFrame(() => {
+                    letterCard.scrollTop = 0;
+                  });
                 }, timings.present));
               }, timings.emerge));
             }, timings.pause));

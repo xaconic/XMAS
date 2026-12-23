@@ -166,7 +166,6 @@ button{font:inherit}
 }
 .opening-button:hover,.close-button:hover{transform:translateY(-2px) scale(1.02);background:var(--gold-light)}
 .opening-button:disabled{opacity:.6;cursor:default;transform:none}
-.original-open-button[hidden]{display:none}
 .choice-prompt{display:grid;justify-items:center;gap:10px;text-align:center}
 .choice-text{
   margin:0;color:var(--gold-light);font-family:'Mountains of Christmas',Georgia,serif;
@@ -511,7 +510,6 @@ button{font:inherit}
         <button class="no-button" id="noButton" type="button">NO</button>
       </div>
     </div>
-    <button class="opening-button original-open-button" id="originalOpenButton" type="button" hidden>OPEN YOUR LETTER</button>
   </div>
 </div>
 <div class="sparkle-effect" id="sparkleEffect" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -562,7 +560,7 @@ button{font:inherit}
     sparkle=$('sparkleEffect'),layer=$('letterLayer'),card=$('letterCard'),
     closeButton=$('closeButton'),farewell=$('farewell'),readAgainButton=$('readAgainButton'),
     noButton=$('noButton'),choiceText=$('choiceText'),choiceActions=$('choiceActions'),
-    choicePrompt=$('choicePrompt'),introHeading=$('introHeading'),originalOpenButton=$('originalOpenButton'),
+    choicePrompt=$('choicePrompt'),introHeading=$('introHeading'),
     farewellCloseButton=$('farewellCloseButton'),
     backgroundMusic=$('backgroundMusic'),songSubtitle=$('songSubtitle'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -612,7 +610,7 @@ button{font:inherit}
   }
   async function openLetter(){
     if(state!=='closed')return;
-    state='opening';openButton.disabled=true;originalOpenButton.disabled=true;
+    state='opening';openButton.disabled=true;
     envelope.setAttribute('aria-disabled','true');
     intro.classList.add('leaving');rustle(.24);tone(110,0,.13,.03);
     await wait(760);burst();await wait(80);
@@ -687,33 +685,30 @@ button{font:inherit}
   function closeFarewell(){
     if(state!=='farewell')return;
     state='returning';farewellCloseButton.disabled=true;
-    farewell.style.transition='opacity .25s ease,transform .25s var(--ease)';
-    farewell.style.opacity='0';farewell.style.transform='scale(.97)';
+    farewell.style.transition='opacity .15s ease,transform .15s var(--ease)';
+    farewell.style.opacity='0';farewell.style.transform='scale(.98)';
     intro.classList.remove('hidden','leaving');
-    intro.style.opacity='0';intro.style.transform='scale(.97)';
+    intro.style.opacity='0';intro.style.transform='scale(.98)';
     setTimeout(()=>{
       farewell.classList.remove('show');farewell.setAttribute('aria-hidden','true');
-      farewell.style.display='none';farewell.style.removeProperty('opacity');
+      farewell.style.removeProperty('display');farewell.style.removeProperty('opacity');
       farewell.style.removeProperty('transform');farewell.style.removeProperty('transition');
-      intro.style.transition='opacity .25s ease,transform .25s var(--ease)';
+      intro.style.transition='opacity .15s ease,transform .15s var(--ease)';
       requestAnimationFrame(()=>{
         intro.style.opacity='1';intro.style.transform='scale(1)';
       });
-    },250);
+    },150);
     setTimeout(()=>{
       intro.style.removeProperty('opacity');intro.style.removeProperty('transform');
       intro.style.removeProperty('transition');
-      choicePrompt.hidden=true;originalOpenButton.hidden=false;
       introHeading.textContent='A LITTLE CHRISTMAS SURPRISE FOR YOU...';
-      openButton.disabled=false;originalOpenButton.disabled=false;
-      envelope.removeAttribute('aria-disabled');farewellCloseButton.disabled=false;
-      resetChoice();state='closed';
-    },500);
+      openButton.disabled=false;envelope.removeAttribute('aria-disabled');
+      farewellCloseButton.disabled=false;resetChoice();state='closed';
+    },300);
   }
   startMusic();
   document.addEventListener('pointerdown',enableMusicOnInteraction,{once:true});
   openButton.addEventListener('click',chooseYes);
-  originalOpenButton.addEventListener('click',openLetter);
   noButton.addEventListener('click',handleNo);
   envelope.addEventListener('pointerdown',beginHold);
   envelope.addEventListener('pointerup',clearHold);

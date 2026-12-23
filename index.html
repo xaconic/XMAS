@@ -66,6 +66,14 @@ button{font:inherit}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
 .star{top:calc(10% + var(--top));color:var(--gold-light);animation:drift var(--d) ease-in-out var(--delay) infinite alternate}
 @keyframes drift{to{transform:translate3d(var(--drift),24px,0) rotate(30deg) scale(1.3);opacity:.25}}
+.sound-toggle{
+  position:absolute;right:18px;top:18px;z-index:35;width:38px;height:38px;
+  display:grid;place-items:center;border:1px solid rgba(239,217,154,.78);border-radius:50%;
+  background:rgba(4,29,23,.72);color:var(--gold-light);cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.28),inset 0 0 0 3px rgba(201,157,82,.08);
+  transition:transform .2s,background .2s
+}
+.sound-toggle:hover{transform:scale(1.06);background:rgba(10,64,48,.92)}
 .song-subtitle{
   position:absolute;left:50%;bottom:0;z-index:32;
   width:100%;padding:10px 18px 18px;
@@ -117,11 +125,23 @@ button{font:inherit}
   position:relative;width:min(78vw,390px);height:calc(min(78vw,390px)*.66);
   display:grid;place-items:center;cursor:pointer;
   border:2px solid rgba(239,217,154,.72);border-radius:8px;
-  background:linear-gradient(145deg,#b12a40,#86192d 72%);
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 32% 20%,rgba(255,198,150,.16),transparent 28%),
+    repeating-linear-gradient(105deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px),
+    linear-gradient(145deg,#bd3048,#78152a 72%);
   box-shadow:0 18px 40px rgba(0,0,0,.42),inset 0 -16px 24px rgba(50,5,14,.2);
   touch-action:none;user-select:none;
+  animation:envelope-breathe 3.8s ease-in-out infinite;
   transition:transform .25s var(--ease),box-shadow .25s var(--ease)
 }
+.envelope:after{
+  content:'';position:absolute;inset:-50%;z-index:1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,225,175,.28) 48%,transparent 58%);
+  transform:translateX(-72%) rotate(8deg);animation:envelope-shine 5.5s ease-in-out infinite
+}
+@keyframes envelope-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes envelope-shine{0%,58%{transform:translateX(-72%) rotate(8deg)}78%,100%{transform:translateX(72%) rotate(8deg)}}
 .hold-ring{
   position:absolute;inset:-9px;z-index:3;border-radius:12px;opacity:0;pointer-events:none;
   background:conic-gradient(var(--gold-light) var(--hold-angle),transparent 0);
@@ -131,7 +151,7 @@ button{font:inherit}
 @property --hold-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
 .envelope.holding .hold-ring{opacity:1;animation:hold-ring .85s linear forwards}
 .envelope.holding{
-  transform:scale(1.09);box-shadow:0 26px 55px rgba(0,0,0,.52),0 0 0 8px rgba(239,217,154,.12),inset 0 -16px 24px rgba(50,5,14,.2);
+  transform:scale(1.09);box-shadow:0 26px 55px rgba(0,0,0,.52),0 0 0 10px rgba(239,217,154,.16),0 0 42px rgba(201,157,82,.25),inset 0 -16px 24px rgba(50,5,14,.2);
   animation:envelope-pop .85s var(--ease) forwards
 }
 @keyframes hold-ring{from{--hold-angle:0deg}to{--hold-angle:360deg}}
@@ -156,8 +176,11 @@ button{font:inherit}
   position:relative;z-index:2;width:clamp(48px,15%,62px);aspect-ratio:1;
   display:grid;place-items:center;border:2px solid var(--gold-light);border-radius:50%;
   background:var(--gold);color:var(--red-dark);font-size:clamp(1.3rem,4vw,1.8rem);
+  background:radial-gradient(circle at 35% 28%,#f7e4ad,#c99d52 55%,#9c6c2f);
   box-shadow:0 5px 12px rgba(39,11,15,.4),inset 0 0 0 5px rgba(123,20,38,.15)
 }
+.envelope.holding .seal{animation:seal-pulse .55s ease-in-out infinite alternate}
+@keyframes seal-pulse{to{box-shadow:0 0 24px rgba(239,217,154,.85),0 5px 12px rgba(39,11,15,.4),inset 0 0 0 5px rgba(123,20,38,.15)}}
 .opening-button,.close-button{
   border:1px solid rgba(241,217,154,.8);border-radius:999px;padding:12px 24px;
   color:var(--green-deep);background:var(--gold);font:700 .72rem Arial,sans-serif;
@@ -494,6 +517,7 @@ button{font:inherit}
 <i class="bulb" style="--color:#D6B36A;--delay:-.4s"></i><i class="bulb" style="--color:#A51F32;--delay:-1.5s"></i>
 <div class="ornament gold" aria-hidden="true"></div><div class="ornament red" aria-hidden="true"></div>
 <div class="snow" id="snow" aria-hidden="true"></div><div class="stars" id="stars" aria-hidden="true"></div>
+<button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute music" aria-pressed="true">♪</button>
 <div class="song-subtitle" id="songSubtitle" aria-live="polite"></div>
 <section class="experience" aria-label="Christmas letter greeting card">
 <div class="christmas-splash" aria-hidden="true"><span>HI, KAMUSTA?</span><span>HAPPY PASKO</span><span> HEHEH</span></div>
@@ -562,7 +586,7 @@ button{font:inherit}
     noButton=$('noButton'),choiceText=$('choiceText'),choiceActions=$('choiceActions'),
     choicePrompt=$('choicePrompt'),introHeading=$('introHeading'),
     farewellCloseButton=$('farewellCloseButton'),
-    backgroundMusic=$('backgroundMusic'),songSubtitle=$('songSubtitle'),
+    backgroundMusic=$('backgroundMusic'),songSubtitle=$('songSubtitle'),soundToggle=$('soundToggle'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let state='closed',soundOn=true,audio,noCount=0;
   let holdTimer;
@@ -684,14 +708,24 @@ button{font:inherit}
   }
   function closeFarewell(){
     if(state!=='farewell')return;
-    state='closed';farewellCloseButton.disabled=true;
-    farewell.classList.remove('show');farewell.setAttribute('aria-hidden','true');
-    farewell.style.display='none';
+    state='returning';farewellCloseButton.disabled=true;
+    farewell.style.transition='opacity .25s ease,transform .25s var(--ease)';
+    farewell.style.opacity='0';farewell.style.transform='scale(.98)';
     intro.classList.remove('hidden','leaving');
-    intro.style.removeProperty('opacity');intro.style.removeProperty('transform');
-    intro.style.removeProperty('transition');introHeading.textContent='A LITTLE CHRISTMAS SURPRISE FOR YOU...';
-    openButton.disabled=false;envelope.removeAttribute('aria-disabled');
-    resetChoice();farewellCloseButton.disabled=false;
+    intro.style.opacity='0';intro.style.transform='scale(.98)';
+    setTimeout(()=>{
+      farewell.classList.remove('show');farewell.setAttribute('aria-hidden','true');
+      farewell.style.removeProperty('opacity');farewell.style.removeProperty('transform');
+      farewell.style.removeProperty('transition');farewell.style.display='none';
+      intro.style.transition='opacity .25s ease,transform .25s var(--ease)';
+      requestAnimationFrame(()=>{intro.style.opacity='1';intro.style.transform='scale(1)'});
+    },250);
+    setTimeout(()=>{
+      intro.style.removeProperty('opacity');intro.style.removeProperty('transform');
+      intro.style.removeProperty('transition');introHeading.textContent='A LITTLE CHRISTMAS SURPRISE FOR YOU...';
+      openButton.disabled=false;envelope.removeAttribute('aria-disabled');
+      resetChoice();farewellCloseButton.disabled=false;state='closed';
+    },500);
   }
   startMusic();
   document.addEventListener('pointerdown',enableMusicOnInteraction,{once:true});
@@ -710,6 +744,12 @@ button{font:inherit}
   closeButton.addEventListener('click',closeLetter);
   readAgainButton.addEventListener('click',readAgain);
   farewellCloseButton.addEventListener('click',closeFarewell);
+  soundToggle.addEventListener('click',()=>{
+    soundOn=!soundOn;backgroundMusic.muted=!soundOn;
+    soundToggle.textContent=soundOn?'♪':'×';
+    soundToggle.setAttribute('aria-pressed',String(soundOn));
+    soundToggle.setAttribute('aria-label',soundOn?'Mute music':'Unmute music');
+  });
   function particles(){
     const f=document.createDocumentFragment();
     for(let i=0;i<(innerWidth<600?30:52);i++){

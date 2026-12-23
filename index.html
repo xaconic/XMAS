@@ -267,7 +267,7 @@ button{font:inherit}
 .letter-layer.closing .letter-composition{opacity:0;transform:translateY(12px) scale(.96)}
 .letter-card{
   position:relative;width:min(76vw,430px);height:min(76dvh,590px);
-  padding:clamp(25px,4vw,40px) clamp(24px,4.5vw,43px);overflow:hidden;color:var(--ink);
+  padding:clamp(25px,4vw,40px) clamp(24px,4.5vw,43px);overflow-y:auto;color:var(--ink);
   background:
     radial-gradient(circle at 20% 15%,rgba(255,255,255,.75),transparent 28%),
     linear-gradient(115deg,rgba(255,255,255,.42),transparent 35%,rgba(187,149,89,.06)),
@@ -320,7 +320,7 @@ button{font:inherit}
     radial-gradient(circle at 83% 72%,rgba(99,66,31,.07) 0 1px,transparent 1.5px);
   background-size:33px 29px,41px 37px;opacity:.6
 }
-.card-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:stretch}
+.card-content{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;align-items:stretch}
 .letter-header{text-align:center}
 .letter-header .stars{
   position:static;display:block;width:auto;height:auto;overflow:visible;
@@ -542,18 +542,18 @@ button{font:inherit}
   .opening-button:hover,.close-button:hover,.no-button:hover{filter:brightness(1.08);box-shadow:0 12px 28px rgba(0,0,0,.3),0 0 18px rgba(239,217,154,.18)}
   .opening-button:active,.close-button:active,.no-button:active{transform:translateY(1px) scale(.96);filter:brightness(.96)}
   .opening-button:focus-visible,.close-button:focus-visible,.no-button:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
-  .copy { font-family: Georgia,'Times New Roman',serif; font-size:clamp(.78rem,1.8vw,.96rem); line-height:1.48; letter-spacing:.005em; }
+  .copy { font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive; font-size:clamp(.86rem,2vw,1.08rem); line-height:1.42; letter-spacing:.005em; }
   .copy .greeting { font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive; font-size:1.08em; }
   .copy .closing { font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive; font-size:1.12em; }
   .letter-card { height:min(80dvh,640px); }
-  .copy { font-size:clamp(.75rem,1.7vw,.9rem); line-height:1.42; }
+  .copy { font-size:clamp(.82rem,1.9vw,.98rem); line-height:1.38; }
   .copy p { margin:.42em 0; }
   .copy .closing { margin-top:.65em; padding-top:.35em; }
   .farewell-copy { position:relative; z-index:3; opacity:1; }
   .farewell-copy h2,.farewell-copy p { position:relative; z-index:5; display:block; opacity:1!important; color:var(--cream); transform:none!important; animation:none!important; }
   html,body,.page,.page * { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
   img { -webkit-user-drag:none; user-drag:none; }
-  @media(max-width:600px){.letter-card{height:min(78dvh,540px)}.copy{font-size:clamp(.7rem,2.8vw,.82rem);line-height:1.36}.copy p{margin:.34em 0}}
+  @media(max-width:600px){.letter-card{height:min(78dvh,540px)}.copy{font-size:clamp(.78rem,3.4vw,.92rem);line-height:1.34}.copy p{margin:.34em 0}}
   @media(max-width:600px){.top-holly{transform:scale(.78);transform-origin:top left}.top-holly-right{transform:scaleX(-1) scale(.78);transform-origin:top right}.hanging-star-left{left:10%}.hanging-star-right{right:10%}.farewell{justify-content:flex-start;padding-top:clamp(28px,7vh,58px)}.farewell .bouquet{width:min(58vw,220px);margin-bottom:8px}.farewell-copy{width:min(94vw,560px)}}
 </style>
 </head>
@@ -607,12 +607,12 @@ button{font:inherit}
       <div class="card-content">
         <header class="letter-header"><div class="stars" aria-hidden="true">✦ · ✦ · ✦</div><h1>Merry Christmas!</h1><div class="rule"></div></header>
         <div class="copy">
-          <p class="greeting">To my wonderful friends,</p>
-          <p>Christmas always makes me pause and feel grateful for the people who make ordinary days brighter. Thank you for the laughs, the little check-ins, the random conversations, and all the memories we keep making.</p>
-          <p>I hope this season gives you slow mornings, full hearts, good food, and plenty of reasons to smile. Most of all, I hope you feel surrounded by people who truly care about you.</p>
-          <p>Wherever the next year takes us, I’m glad our paths crossed. Here’s to more honest talks, silly moments, and beautiful memories together.</p>
-          <p>Wishing you a warm, happy Christmas and a New Year that feels kind to you.</p>
-          <p class="closing">Sincerely,<br>from Friend ❤️</p>
+          <p class="greeting">Hi, hello, Kim!</p>
+          <p>Merry Christmas! I hope your holiday is filled with genuine happiness, peaceful moments, unforgettable memories, and the warmth of the people who matter most.</p>
+          <p>Enjoy the holidays, stay safe, and may the coming year bring you growth, new opportunities, answered prayers, and beautiful surprises you never saw coming. More books to read and animes to watch for you, hehiz! And I’m really hoping for our first interaction puhon jd aiz HAHAHA. When kaya? Emz! Bitaw, I may not know that much about you yet, but I’d genuinely love to get to know you more. Hhhh.</p>
+          <p>Thank you for somehow becoming part of my little daily routine. Gina-look forward na nako kada adlaw atong tiktok streak routine HAHAHA. Bitaw, it’s a simple thing, but it’s nice having that little daily online interaction with you.</p>
+          <p>Wishing you good health, genuine happiness, and countless reasons to smile in the coming year. May life be kinder to you, and may you always find something beautiful even in the most ordinary days.</p>
+          <p>Merry Christmas and Advance Happy New Year!</p>
         </div>
         <div class="bottom-ornament" aria-hidden="true"><span class="pine">❧</span><span class="wax-seal">✦</span><span class="pine">❧</span></div>
       </div>
@@ -630,6 +630,7 @@ button{font:inherit}
     <p>May your days be filled with love, laughter, happiness, and beautiful memories.</p>
     <p class="again">MERRY CHRISTMAS AGAIN! ❤️</p>
     <div class="farewell-actions">
+      <button class="opening-button" id="readAgainButton" type="button">Read Again</button>
       <button class="close-button" id="farewellCloseButton" type="button">Close Letter</button>
     </div>
   </div>
@@ -641,14 +642,13 @@ button{font:inherit}
   const $=id=>document.getElementById(id);
   const intro=$('intro'),envelope=$('envelope'),flap=$('envelopeFlap'),openButton=$('openButton'),
     sparkle=$('sparkleEffect'),layer=$('letterLayer'),card=$('letterCard'),
-    closeButton=$('closeButton'),farewell=$('farewell'),
+    closeButton=$('closeButton'),farewell=$('farewell'),readAgainButton=$('readAgainButton'),
     noButton=$('noButton'),choiceText=$('choiceText'),choiceActions=$('choiceActions'),
     choicePrompt=$('choicePrompt'),introHeading=$('introHeading'),
     farewellCloseButton=$('farewellCloseButton'),
     backgroundMusic=$('backgroundMusic'),songSubtitle=$('songSubtitle'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let state='closed',soundOn=true,audio,noCount=0;
-  card.querySelector('.closing').innerHTML='With love,<br>Your Friend ❤️';
   let holdTimer;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,reducedMotion.matches?20:ms));
   function ctx(){
@@ -783,6 +783,14 @@ button{font:inherit}
       resetChoice();farewellCloseButton.disabled=false;state='closed';
     },500);
   }
+  function readAgain(){
+    if(state!=='farewell')return;
+    farewell.style.removeProperty('display');
+    farewell.classList.remove('show');farewell.setAttribute('aria-hidden','true');
+    intro.classList.remove('hidden','leaving');
+    openButton.disabled=false;envelope.removeAttribute('aria-disabled');
+    state='closed';openLetter();
+  }
   startMusic();
   openButton.addEventListener('click',chooseYes);
   noButton.addEventListener('click',handleNo);
@@ -797,6 +805,7 @@ button{font:inherit}
     if(e.key==='Enter'||e.key===' ')clearHold();
   });
   closeButton.addEventListener('click',closeLetter);
+  readAgainButton.addEventListener('click',readAgain);
   farewellCloseButton.addEventListener('click',closeFarewell);
   document.addEventListener('selectstart',event=>event.preventDefault());
   document.addEventListener('copy',event=>event.preventDefault());

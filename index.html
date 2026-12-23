@@ -380,8 +380,9 @@ button{font:inherit}
     layer.classList.add('closing');layer.classList.remove('visible');rustle(.5);
     await wait(780);burst();await wait(120);
     layer.classList.remove('active','closing');layer.setAttribute('aria-hidden','true');
-    farewell.classList.add('show');farewell.setAttribute('aria-hidden','false');
-    state='farewell';tone(740,0,.3,.025);tone(988,.08,.4,.02);
+    intro.classList.remove('hidden','leaving');
+    openButton.disabled=false;envelope.removeAttribute('aria-disabled');
+    closeButton.disabled=false;state='closed';tone(740,0,.3,.025);tone(988,.08,.4,.02);
   }
   function readAgain(){
     if(state!=='farewell')return;

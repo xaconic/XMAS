@@ -66,14 +66,6 @@ button{font:inherit}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
 .star{top:calc(10% + var(--top));color:var(--gold-light);animation:drift var(--d) ease-in-out var(--delay) infinite alternate}
 @keyframes drift{to{transform:translate3d(var(--drift),24px,0) rotate(30deg) scale(1.3);opacity:.25}}
-.sound-toggle{
-  position:absolute;right:18px;bottom:16px;z-index:30;width:38px;height:38px;
-  border:1px solid rgba(239,217,154,.78);border-radius:50%;
-  background:rgba(4,29,23,.72);color:var(--gold-light);cursor:pointer;
-  box-shadow:0 4px 16px rgba(0,0,0,.28),inset 0 0 0 3px rgba(201,157,82,.08);
-  transition:transform .2s,background .2s
-}
-.sound-toggle:hover{transform:scale(1.06);background:rgba(10,64,48,.92)}
 .song-subtitle{
   position:absolute;left:50%;bottom:0;z-index:32;
   width:100%;padding:10px 18px 18px;
@@ -378,7 +370,7 @@ button{font:inherit}
 }
 .close-button:hover{background:linear-gradient(180deg,#a72d42,#751727)}
 .close-button:disabled{opacity:.65;cursor:default;transform:none}
-.close-button:focus-visible,.opening-button:focus-visible,.sound-toggle:focus-visible,.envelope:focus-visible{
+.close-button:focus-visible,.opening-button:focus-visible,.envelope:focus-visible{
   outline:2px solid var(--gold-light);outline-offset:3px
 }
 .farewell{
@@ -504,7 +496,6 @@ button{font:inherit}
 <i class="bulb" style="--color:#D6B36A;--delay:-.4s"></i><i class="bulb" style="--color:#A51F32;--delay:-1.5s"></i>
 <div class="ornament gold" aria-hidden="true"></div><div class="ornament red" aria-hidden="true"></div>
 <div class="snow" id="snow" aria-hidden="true"></div><div class="stars" id="stars" aria-hidden="true"></div>
-<button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute sound effects" aria-pressed="true">♪</button>
 <div class="song-subtitle" id="songSubtitle" aria-live="polite"></div>
 <section class="experience" aria-label="Christmas letter greeting card">
 <div class="christmas-splash" aria-hidden="true"><span>HI, KAMUSTA?</span><span>HAPPY PASKO</span><span> HEHEH</span></div>
@@ -573,7 +564,7 @@ button{font:inherit}
     noButton=$('noButton'),choiceText=$('choiceText'),choiceActions=$('choiceActions'),
     choicePrompt=$('choicePrompt'),
     farewellCloseButton=$('farewellCloseButton'),
-    soundToggle=$('soundToggle'),backgroundMusic=$('backgroundMusic'),songSubtitle=$('songSubtitle'),
+    backgroundMusic=$('backgroundMusic'),songSubtitle=$('songSubtitle'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let state='closed',soundOn=true,audio,noCount=0;
   let holdTimer;
@@ -717,13 +708,6 @@ button{font:inherit}
   closeButton.addEventListener('click',closeLetter);
   readAgainButton.addEventListener('click',readAgain);
   farewellCloseButton.addEventListener('click',closeFarewell);
-  soundToggle.addEventListener('click',()=>{
-    soundOn=!soundOn;soundToggle.textContent=soundOn?'♪':'×';
-    backgroundMusic.muted=!soundOn;
-    soundToggle.setAttribute('aria-pressed',String(soundOn));
-    soundToggle.setAttribute('aria-label',soundOn?'Mute sound effects':'Enable sound effects');
-    if(soundOn)tone(523,0,.18,.03);
-  });
   function particles(){
     const f=document.createDocumentFragment();
     for(let i=0;i<(innerWidth<600?30:52);i++){

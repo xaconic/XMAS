@@ -244,6 +244,7 @@ button{font:inherit}
 .farewell-card{max-width:640px}.farewell h2{margin:0 0 .45em;color:var(--gold-light);font-size:clamp(2.4rem,8vw,5rem);letter-spacing:.08em}
 .farewell p{margin:.55em auto;max-width:540px;font-size:clamp(1rem,2.5vw,1.35rem);line-height:1.55}
 .farewell .again{margin-top:1em;color:var(--gold-light);font-weight:bold;font-size:clamp(1.1rem,3vw,1.7rem)}
+.farewell .opening-button{margin-top:1.25em}
 .wreath{margin:0 auto 1.1em;color:var(--gold);font-size:clamp(2.5rem,8vw,4.5rem);letter-spacing:.18em;animation:glow 3s ease-in-out infinite}
 .sparkle{color:var(--gold-light);animation:glow 2.8s ease-in-out infinite}
 @keyframes glow{50%{opacity:.45;transform:scale(1.06)}}
@@ -324,6 +325,7 @@ button{font:inherit}
     <p>Thank you for taking a little time to open this Christmas surprise.</p>
     <p>May your days be filled with love, laughter, happiness, and beautiful memories.</p>
     <p class="again">MERRY CHRISTMAS AGAIN! ❤️</p><div class="sparkle">✦ ✧ ✦</div>
+    <button class="opening-button" id="readAgainButton" type="button">Read Again</button>
   </div>
 </div>
 </section>
@@ -333,7 +335,8 @@ button{font:inherit}
   const $=id=>document.getElementById(id);
   const intro=$('intro'),envelope=$('envelope'),openButton=$('openButton'),
     sparkle=$('sparkleEffect'),layer=$('letterLayer'),card=$('letterCard'),
-    closeButton=$('closeButton'),farewell=$('farewell'),soundToggle=$('soundToggle'),
+    closeButton=$('closeButton'),farewell=$('farewell'),readAgainButton=$('readAgainButton'),
+    soundToggle=$('soundToggle'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let state='closed',soundOn=true,audio;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,reducedMotion.matches?20:ms));
@@ -380,12 +383,20 @@ button{font:inherit}
     farewell.classList.add('show');farewell.setAttribute('aria-hidden','false');
     state='farewell';tone(740,0,.3,.025);tone(988,.08,.4,.02);
   }
+  function readAgain(){
+    if(state!=='farewell')return;
+    farewell.classList.remove('show');farewell.setAttribute('aria-hidden','true');
+    intro.classList.remove('hidden','leaving');
+    openButton.disabled=false;envelope.removeAttribute('aria-disabled');
+    state='closed';openLetter();
+  }
   openButton.addEventListener('click',openLetter);
   envelope.addEventListener('click',openLetter);
   envelope.addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}
   });
   closeButton.addEventListener('click',closeLetter);
+  readAgainButton.addEventListener('click',readAgain);
   soundToggle.addEventListener('click',()=>{
     soundOn=!soundOn;soundToggle.textContent=soundOn?'♪':'×';
     soundToggle.setAttribute('aria-pressed',String(soundOn));

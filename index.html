@@ -80,6 +80,20 @@ button{font:inherit}
 .intro.hidden{display:none}
 .intro-content{display:grid;justify-items:center;gap:clamp(12px,2vh,20px);transform:translateY(clamp(5px,3vh,35px))}
 .eyebrow{margin:0;color:var(--gold-light);font-size:clamp(.75rem,1.7vw,1rem);letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.greeting-cycle{display:grid;place-items:center;width:min(82vw,390px);height:1.8em;overflow:hidden}
+.greeting-cycle span{
+  grid-area:1/1;opacity:0;transform:translateY(18px) scale(.92);
+  color:var(--gold-light);font-size:clamp(1.25rem,5vw,2rem);font-weight:bold;
+  letter-spacing:.14em;text-shadow:0 2px 16px rgba(201,157,82,.35);
+  animation:greeting-word 4.5s var(--ease) infinite
+}
+.greeting-cycle span:nth-child(2){animation-delay:-3s}
+.greeting-cycle span:nth-child(3){animation-delay:-1.5s}
+@keyframes greeting-word{
+  0%,8%{opacity:0;transform:translateY(18px) scale(.92)}
+  12%,30%{opacity:1;transform:translateY(0) scale(1)}
+  33%,100%{opacity:0;transform:translateY(-18px) scale(.92)}
+}
 .envelope{
   position:relative;width:min(78vw,390px);height:calc(min(78vw,390px)*.66);
   display:grid;place-items:center;cursor:pointer;
@@ -277,6 +291,48 @@ button{font:inherit}
 .farewell .opening-button{margin-top:1.25em}
 .farewell-actions{position:relative;display:flex;justify-content:center;gap:12px;margin-top:1.25em}
 .farewell-actions .opening-button,.farewell-actions .close-button{margin:0}
+.bouquet{
+  position:relative;width:170px;height:155px;margin:14px auto 0;
+  filter:drop-shadow(0 10px 10px rgba(76,43,28,.18))
+}
+.bouquet .stem{
+  position:absolute;left:50%;bottom:32px;width:3px;height:92px;
+  border-radius:3px;background:linear-gradient(90deg,#496f52,#87a36f);
+  transform-origin:bottom;transform:translateX(-50%) rotate(var(--r))
+}
+.bouquet .stem:before,.bouquet .stem:after{
+  content:'';position:absolute;width:25px;height:12px;border-radius:100% 0 100% 0;
+  background:#668a66
+}
+.bouquet .stem:before{left:-20px;top:44px;transform:rotate(24deg)}
+.bouquet .stem:after{right:-20px;top:68px;transform:rotate(210deg)}
+.bouquet .flower{
+  position:absolute;z-index:2;width:46px;height:46px;
+  left:var(--x);top:var(--y);transform:translate(-50%,-50%) scale(var(--s,1))
+}
+.bouquet .flower i{
+  position:absolute;left:17px;top:1px;width:12px;height:23px;
+  border-radius:60% 60% 45% 45%;background:linear-gradient(145deg,#d9b8ef,#9d63be);
+  transform-origin:6px 22px;transform:rotate(var(--p))
+}
+.bouquet .flower i:nth-child(1){--p:0deg}.bouquet .flower i:nth-child(2){--p:72deg}
+.bouquet .flower i:nth-child(3){--p:144deg}.bouquet .flower i:nth-child(4){--p:216deg}
+.bouquet .flower i:nth-child(5){--p:288deg}
+.bouquet .flower:after{
+  content:'';position:absolute;left:15px;top:15px;width:16px;height:16px;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1bc,#c99d52 75%);
+  box-shadow:0 0 0 2px rgba(105,65,105,.16)
+}
+.bouquet .wrap{
+  position:absolute;z-index:1;left:50%;bottom:2px;width:116px;height:82px;
+  transform:translateX(-50%);clip-path:polygon(50% 0,100% 33%,77% 100%,23% 100%,0 33%);
+  background:linear-gradient(145deg,#d8a8ca,#8e4f93);
+  border-bottom:3px solid #704178
+}
+.bouquet .wrap:after{
+  content:'';position:absolute;left:50%;top:25px;width:55px;height:3px;
+  background:rgba(255,226,244,.65);transform:translateX(-50%) rotate(-12deg)
+}
 .wreath{position:relative;margin:0 auto 1.1em;color:var(--gold);font-size:clamp(2.5rem,8vw,4.5rem);letter-spacing:.18em;animation:glow 3s ease-in-out infinite}
 .sparkle{position:relative;color:var(--gold);animation:glow 2.8s ease-in-out infinite}
 @keyframes glow{50%{opacity:.45;transform:scale(1.06)}}
@@ -303,6 +359,7 @@ button{font:inherit}
   .wreath{margin-bottom:.7em;font-size:clamp(2rem,9vw,3rem)}
   .farewell-actions{gap:8px;margin-top:.9em}
   .farewell-actions .opening-button,.farewell-actions .close-button{padding:9px 13px;font-size:.57rem}
+  .bouquet{width:145px;height:132px;margin-top:10px;transform:scale(.9)}
   .paper-corner{transform:scale(.74);transform-origin:top left}
   .paper-corner--tr{transform:scale(.74) rotate(90deg);transform-origin:top right}
   .paper-corner--br{transform:scale(.74) rotate(180deg);transform-origin:bottom right}
@@ -335,7 +392,10 @@ button{font:inherit}
 <section class="experience" aria-label="Christmas letter greeting card">
 <div class="intro" id="intro">
   <div class="intro-content">
-    <p class="eyebrow">A Little Christmas Message for You Po...</p>
+    <p class="eyebrow">A Little Christmas Message for You...</p>
+    <div class="greeting-cycle" aria-label="Hi, Namamasko Po">
+      <span>HI</span><span>NAMAMASKO</span><span>PO</span>
+    </div>
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your Christmas letter">
       <span class="envelope-mark" aria-hidden="true"></span><span class="seal" aria-hidden="true">★</span>
     </div>
@@ -379,6 +439,16 @@ button{font:inherit}
     <div class="farewell-actions">
       <button class="opening-button" id="readAgainButton" type="button">Read Again</button>
       <button class="close-button" id="farewellCloseButton" type="button">Close Letter</button>
+    </div>
+    <div class="bouquet" aria-label="A cute ube flower bouquet" role="img">
+      <span class="stem" style="--r:-25deg"></span><span class="stem" style="--r:-10deg"></span>
+      <span class="stem" style="--r:8deg"></span><span class="stem" style="--r:24deg"></span>
+      <span class="flower" style="--x:40px;--y:55px;--s:.86"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="flower" style="--x:68px;--y:38px;--s:1.05"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="flower" style="--x:96px;--y:48px;--s:.92"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="flower" style="--x:126px;--y:65px;--s:.82"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="flower" style="--x:83px;--y:76px;--s:.98"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="wrap"></span>
     </div>
   </div>
 </div>

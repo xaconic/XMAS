@@ -399,6 +399,7 @@
       display: grid;
       place-items: center;
       text-align: center;
+      perspective: 1400px;
     }
 
     .intro {
@@ -643,6 +644,7 @@
       transform: translateY(24px) scale(0.94);
       transition: opacity 0.8s ease 0.55s, visibility 0.8s ease 0.55s, transform 0.8s cubic-bezier(.2,.8,.2,1) 0.55s;
       pointer-events: none;
+      perspective: 1400px;
     }
 
     .letter-stage.visible {
@@ -670,6 +672,51 @@
       scrollbar-color: var(--gold) var(--cream-deep);
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
+      transform-style: preserve-3d;
+      transform:
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg));
+      transition: transform 0.18s ease-out, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+
+    .letter-card:hover {
+      box-shadow:
+        0 28px 65px rgba(3, 20, 14, 0.42),
+        0 0 42px rgba(214, 179, 106, 0.12);
+    }
+
+    .letter-card::selection {
+      background: rgba(165, 31, 50, 0.18);
+    }
+
+    .card-depth {
+      position: absolute;
+      z-index: -1;
+      inset: 8px -7px -10px 8px;
+      border: 1px solid rgba(214, 179, 106, 0.22);
+      border-radius: 4px;
+      background: #CDB07E;
+      box-shadow: 9px 12px 22px rgba(3, 20, 14, 0.22);
+      transform: translateZ(-22px);
+      pointer-events: none;
+    }
+
+    .card-sheen {
+      position: absolute;
+      z-index: 6;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 25%), rgba(255,255,255,.34), transparent 35%);
+      opacity: 0.34;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .letter-card:hover .card-sheen {
+      opacity: 0.62;
     }
 
     .letter-card::before {
@@ -729,6 +776,7 @@
       z-index: 3;
       margin-bottom: 27px;
       text-align: center;
+      transform: translateZ(28px);
     }
 
     .letter-header .small-stars {
@@ -760,6 +808,7 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(0.98rem, 2.2vw, 1.08rem);
       line-height: 1.72;
+      transform: translateZ(16px);
     }
 
     .letter-copy p {
@@ -876,6 +925,7 @@
       justify-content: center;
       gap: 12px;
       margin-top: 28px;
+      transform: translateZ(34px);
     }
 
     .card-button {
@@ -906,6 +956,35 @@
       font-size: 22px;
       animation: heart-rise 1.25s ease-out forwards;
       will-change: transform, opacity;
+    }
+
+    .christmas-particle {
+      position: fixed;
+      z-index: 18;
+      top: -30px;
+      pointer-events: none;
+      color: var(--particle-color);
+      font-size: var(--particle-size);
+      text-shadow: 0 0 10px rgba(214, 179, 106, 0.38);
+      animation: christmas-fall var(--particle-duration) linear var(--particle-delay) infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes christmas-fall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+      }
+      12% { opacity: 0.78; }
+      80% { opacity: 0.58; }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--particle-drift), 115vh, 0) rotate(540deg);
+      }
+    }
+
+    .christmas-particle.bell {
+      filter: drop-shadow(0 0 7px rgba(214, 179, 106, 0.38));
     }
 
     @keyframes heart-rise {
@@ -994,6 +1073,7 @@
         width: min(calc(100vw - 24px), 650px);
         max-height: calc(100svh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
         padding: 40px 30px 30px;
+        transform: none !important;
       }
 
       .corner {
@@ -1094,7 +1174,8 @@
 
       .flake,
       .sparkle,
-      .floating-star {
+      .floating-star,
+      .christmas-particle {
         display: none;
       }
     }
@@ -1144,7 +1225,9 @@
       </div>
 
       <div class="letter-stage" id="letterStage" aria-hidden="true">
-        <article class="letter-card">
+        <article class="letter-card" id="letterCard">
+          <span class="card-depth" aria-hidden="true"></span>
+          <span class="card-sheen" aria-hidden="true"></span>
           <span class="letter-ribbon" aria-hidden="true"></span>
           <span class="corner top-left" aria-hidden="true">❧</span>
           <span class="corner top-right" aria-hidden="true">❧</span>
@@ -1186,6 +1269,7 @@
       const openButton = document.getElementById("openButton");
       const readAgain = document.getElementById("readAgain");
       const sendLove = document.getElementById("sendLove");
+      const letterCard = document.getElementById("letterCard");
       const snow = document.getElementById("snow");
       const sparkles = document.getElementById("sparkles");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1238,6 +1322,43 @@
         sparkles.appendChild(fragment);
       }
 
+      function createChristmasParticles() {
+        const fragment = document.createDocumentFragment();
+        const symbols = ["✦", "★", "❅", "●", "♢"];
+        const count = window.innerWidth < 600 ? 10 : 16;
+        for (let i = 0; i < count; i++) {
+          const particle = document.createElement("i");
+          particle.className = `christmas-particle ${i % 7 === 0 ? "bell" : ""}`;
+          particle.textContent = symbols[i % symbols.length];
+          particle.style.left = `${Math.random() * 100}%`;
+          particle.style.setProperty("--particle-size", `${7 + Math.random() * 10}px`);
+          particle.style.setProperty("--particle-duration", `${11 + Math.random() * 13}s`);
+          particle.style.setProperty("--particle-delay", `${-Math.random() * 22}s`);
+          particle.style.setProperty("--particle-drift", `${-100 + Math.random() * 200}px`);
+          particle.style.setProperty("--particle-color", i % 3 === 0 ? "#D6B36A" : i % 3 === 1 ? "#FFF5E6" : "#A51F32");
+          fragment.appendChild(particle);
+        }
+        sparkles.appendChild(fragment);
+      }
+
+      function tiltCard(event) {
+        if (reducedMotion.matches || window.innerWidth < 561) return;
+        const rect = letterCard.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        letterCard.style.setProperty("--tilt-x", `${-y * 7}deg`);
+        letterCard.style.setProperty("--tilt-y", `${x * 9}deg`);
+        letterCard.style.setProperty("--shine-x", `${(x + 0.5) * 100}%`);
+        letterCard.style.setProperty("--shine-y", `${(y + 0.5) * 100}%`);
+      }
+
+      function resetCardTilt() {
+        letterCard.style.setProperty("--tilt-x", "0deg");
+        letterCard.style.setProperty("--tilt-y", "0deg");
+        letterCard.style.setProperty("--shine-x", "50%");
+        letterCard.style.setProperty("--shine-y", "25%");
+      }
+
       function openLetter() {
         if (envelope.classList.contains("opening")) return;
         envelope.classList.add("opening");
@@ -1285,10 +1406,13 @@
       });
       readAgain.addEventListener("click", resetLetter);
       sendLove.addEventListener("click", sendHearts);
+      letterCard.addEventListener("pointermove", tiltCard);
+      letterCard.addEventListener("pointerleave", resetCardTilt);
 
       createSnow();
       createSparkles();
       createFloatingStars();
+      createChristmasParticles();
     })();
   </script>
 </body>

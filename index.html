@@ -665,10 +665,14 @@ button{font:inherit}
   }
   function chooseYes(){
     if(state!=='closed')return;
-    choiceText.textContent='HOLD THE ENVELOPE TO OPEN!';
+    choiceText.textContent='HOLD ME TO OPEN!';
     choicePrompt.classList.add('hold-mode');
     envelope.setAttribute('aria-label','Hold the envelope to open your Christmas letter');
     envelope.focus({preventScroll:true});
+    setTimeout(()=>{
+      if(choicePrompt.classList.contains('hold-mode'))
+        choiceText.textContent='HOLD THE ENVELOPE TO OPEN!';
+    },1000);
   }
   async function closeLetter(){
     if(state!=='open')return;

@@ -241,12 +241,23 @@ button{font:inherit}
   background:radial-gradient(ellipse at center,rgba(20,97,67,.4),transparent 60%)
 }
 .farewell.show{opacity:1;pointer-events:auto;transform:scale(1)}
-.farewell-card{max-width:640px}.farewell h2{margin:0 0 .45em;color:var(--gold-light);font-size:clamp(2.4rem,8vw,5rem);letter-spacing:.08em}
-.farewell p{margin:.55em auto;max-width:540px;font-size:clamp(1rem,2.5vw,1.35rem);line-height:1.55}
-.farewell .again{margin-top:1em;color:var(--gold-light);font-weight:bold;font-size:clamp(1.1rem,3vw,1.7rem)}
+.farewell-card{
+  position:relative;width:min(86vw,620px);max-width:620px;padding:clamp(28px,6vw,58px);
+  color:var(--ink);background:
+    radial-gradient(circle at 20% 15%,rgba(255,255,255,.72),transparent 28%),
+    repeating-linear-gradient(6deg,rgba(72,49,29,.018) 0 1px,transparent 1px 5px),#f6ecd8;
+  border:1px solid rgba(177,132,61,.82);box-shadow:0 28px 70px rgba(0,0,0,.58),0 5px 18px rgba(0,0,0,.26)
+}
+.farewell-card:before{
+  content:'';position:absolute;inset:10px;pointer-events:none;
+  border:1px solid rgba(179,137,67,.68);box-shadow:inset 0 0 0 3px rgba(248,239,221,.72)
+}
+.farewell h2{position:relative;margin:0 0 .45em;color:var(--red);font-size:clamp(2.2rem,7vw,4.5rem);letter-spacing:.08em}
+.farewell p{position:relative;margin:.55em auto;max-width:540px;font-size:clamp(.9rem,2.2vw,1.25rem);line-height:1.55}
+.farewell .again{margin-top:1em;color:var(--red);font-weight:bold;font-size:clamp(1.05rem,2.8vw,1.55rem)}
 .farewell .opening-button{margin-top:1.25em}
-.wreath{margin:0 auto 1.1em;color:var(--gold);font-size:clamp(2.5rem,8vw,4.5rem);letter-spacing:.18em;animation:glow 3s ease-in-out infinite}
-.sparkle{color:var(--gold-light);animation:glow 2.8s ease-in-out infinite}
+.wreath{position:relative;margin:0 auto 1.1em;color:var(--gold);font-size:clamp(2.5rem,8vw,4.5rem);letter-spacing:.18em;animation:glow 3s ease-in-out infinite}
+.sparkle{position:relative;color:var(--gold);animation:glow 2.8s ease-in-out infinite}
 @keyframes glow{50%{opacity:.45;transform:scale(1.06)}}
 @media(max-width:600px){
   .ornament{transform:scale(.75)}
@@ -289,7 +300,7 @@ button{font:inherit}
 <section class="experience" aria-label="Christmas letter greeting card">
 <div class="intro" id="intro">
   <div class="intro-content">
-    <p class="eyebrow">A Little Christmas Surprise for You...</p>
+    <p class="eyebrow">A Little Christmas Message for You Po...</p>
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your Christmas letter">
       <span class="envelope-mark" aria-hidden="true"></span><span class="seal" aria-hidden="true">★</span>
     </div>
@@ -317,7 +328,7 @@ button{font:inherit}
         <div class="bottom-ornament" aria-hidden="true"><span class="pine">❧</span><span class="wax-seal">✦</span><span class="pine">❧</span></div>
       </div>
     </article>
-    <button class="close-button" id="closeButton" type="button">Close Letter</button>
+    <button class="close-button" id="closeButton" type="button">Done Reading</button>
   </div>
 </div>
 <div class="farewell" id="farewell" aria-hidden="true">
@@ -366,11 +377,8 @@ button{font:inherit}
   function chime(){tone(523,0,.4,.035);tone(659,.15,.38,.03);tone(784,.3,.5,.025)}
   function burst(){sparkle.classList.remove('show');void sparkle.offsetWidth;sparkle.classList.add('show')}
   function startMusic(){
-    backgroundMusic.currentTime=0;backgroundMusic.volume=.32;
+    backgroundMusic.volume=.32;
     backgroundMusic.play().catch(error=>console.error('Unable to play background music:',error));
-  }
-  function stopMusic(){
-    backgroundMusic.pause();backgroundMusic.currentTime=0;
   }
   async function openLetter(){
     if(state!=='closed')return;
@@ -389,10 +397,8 @@ button{font:inherit}
     layer.classList.add('closing');layer.classList.remove('visible');rustle(.5);
     await wait(780);burst();await wait(120);
     layer.classList.remove('active','closing');layer.setAttribute('aria-hidden','true');
-    stopMusic();
-    intro.classList.remove('hidden','leaving');
-    openButton.disabled=false;envelope.removeAttribute('aria-disabled');
-    closeButton.disabled=false;state='closed';tone(740,0,.3,.025);tone(988,.08,.4,.02);
+    farewell.classList.add('show');farewell.setAttribute('aria-hidden','false');
+    closeButton.disabled=false;state='farewell';tone(740,0,.3,.025);tone(988,.08,.4,.02);
   }
   function readAgain(){
     if(state!=='farewell')return;

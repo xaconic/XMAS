@@ -115,8 +115,19 @@ button{font:inherit}
   border:2px solid rgba(239,217,154,.72);border-radius:8px;
   background:linear-gradient(145deg,#b12a40,#86192d 72%);
   box-shadow:0 18px 40px rgba(0,0,0,.42),inset 0 -16px 24px rgba(50,5,14,.2);
+  touch-action:none;user-select:none;
   transition:transform .25s var(--ease),box-shadow .25s var(--ease)
 }
+.hold-ring{
+  position:absolute;inset:-9px;z-index:3;border-radius:12px;opacity:0;pointer-events:none;
+  background:conic-gradient(var(--gold-light) var(--hold-angle),transparent 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 0);
+  mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 0)
+}
+@property --hold-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+.envelope.holding .hold-ring{opacity:1;animation:hold-ring .85s linear forwards}
+.envelope.holding{transform:scale(.96);box-shadow:0 10px 30px rgba(0,0,0,.48),inset 0 -16px 24px rgba(50,5,14,.2)}
+@keyframes hold-ring{from{--hold-angle:0deg}to{--hold-angle:360deg}}
 .envelope:hover{transform:translateY(-4px);box-shadow:0 22px 46px rgba(0,0,0,.46),inset 0 -16px 24px rgba(50,5,14,.2)}
 .envelope:before{
   content:'';position:absolute;inset:12px;border:1px solid rgba(239,217,154,.26);border-radius:5px
@@ -142,6 +153,38 @@ button{font:inherit}
 }
 .opening-button:hover,.close-button:hover{transform:translateY(-2px) scale(1.02);background:var(--gold-light)}
 .opening-button:disabled{opacity:.6;cursor:default;transform:none}
+.choice-prompt{display:grid;justify-items:center;gap:10px;text-align:center}
+.choice-text{
+  margin:0;color:var(--gold-light);font-family:'Mountains of Christmas',Georgia,serif;
+  font-size:clamp(1.05rem,3.8vw,1.45rem);font-weight:700;letter-spacing:.055em;
+  text-shadow:0 2px 14px rgba(201,157,82,.35)
+}
+.choice-actions{position:relative;width:240px;height:58px}
+.choice-actions .opening-button,.choice-actions .no-button{
+  position:absolute;top:4px;min-width:86px;padding:10px 18px;
+  transition:transform .45s var(--ease),opacity .35s ease,background .2s
+}
+.choice-actions .opening-button{left:22px}
+.choice-actions .no-button{
+  right:22px;border:1px solid rgba(239,217,154,.75);border-radius:999px;
+  color:var(--cream);background:rgba(104,21,38,.92);font:700 .72rem Arial,sans-serif;
+  letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.24)
+}
+.choice-actions .no-button:hover{background:#9f283b}
+.choice-actions .no-button.no-moved-1{transform:translate(58px,-10px) rotate(8deg)}
+.choice-actions .no-button.no-moved-2{transform:translate(-76px,12px) rotate(-8deg)}
+.choice-actions .no-button.no-gone{
+  opacity:0;pointer-events:none;transform:translate(0,10px) scale(.2) rotate(20deg)
+}
+.opening-button.yes-wants{
+  animation:yes-wants 1s ease-in-out infinite;
+  background:linear-gradient(180deg,#f1d99a,#c99d52)
+}
+@keyframes yes-wants{
+  0%,100%{transform:scale(1);box-shadow:0 9px 25px rgba(0,0,0,.25)}
+  50%{transform:scale(1.13);box-shadow:0 0 0 7px rgba(239,217,154,.14),0 12px 28px rgba(0,0,0,.35)}
+}
 .sparkle-effect{
   position:absolute;z-index:19;left:50%;top:50%;width:10px;height:10px;
   opacity:0;pointer-events:none;transform:translate(-50%,-50%)
@@ -271,8 +314,9 @@ button{font:inherit}
 }
 .farewell.show{opacity:1;pointer-events:auto;transform:scale(1)}
 .farewell-card{
-  position:relative;width:min(86vw,620px);max-width:620px;padding:clamp(38px,6vw,64px) clamp(30px,6vw,60px);
+  position:relative;width:min(86vw,560px);max-width:560px;padding:clamp(38px,6vw,64px) clamp(30px,6vw,60px);
   overflow:hidden;color:var(--ink);isolation:isolate;
+  font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;
   background:
     radial-gradient(circle at 18% 12%,rgba(255,255,255,.78),transparent 26%),
     radial-gradient(circle at 82% 86%,rgba(178,139,73,.08),transparent 30%),
@@ -300,54 +344,17 @@ button{font:inherit}
 .paper-corner:after{content:'❧';position:absolute;left:9px;top:5px;color:#4f7455;font-size:2rem;transform:rotate(-35deg)}
 .paper-corner i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1px rgba(104,21,38,.25)}
 .paper-corner i:nth-child(1){left:25px;top:21px}.paper-corner i:nth-child(2){left:38px;top:31px}
-.farewell h2{position:relative;margin:0 0 .45em;color:var(--red);font-size:clamp(2.2rem,7vw,4.5rem);letter-spacing:.08em}
+.farewell h2{position:relative;margin:0 0 .45em;color:var(--red);font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;font-size:clamp(2.2rem,7vw,4.5rem);letter-spacing:.08em}
 .farewell p{position:relative;margin:.55em auto;max-width:540px;font-size:clamp(.9rem,2.2vw,1.25rem);line-height:1.55}
 .farewell .again{margin-top:1em;color:var(--red);font-weight:bold;font-size:clamp(1.05rem,2.8vw,1.55rem)}
 .farewell .opening-button{margin-top:1.25em}
 .farewell-actions{position:relative;display:flex;justify-content:center;gap:12px;margin-top:1.25em}
 .farewell-actions .opening-button,.farewell-actions .close-button{margin:0}
 .bouquet{
-  position:relative;width:170px;height:155px;margin:14px auto 0;
+  position:relative;width:min(100%,300px);margin:14px auto 0;
   filter:drop-shadow(0 10px 10px rgba(76,43,28,.18))
 }
-.bouquet .stem{
-  position:absolute;left:50%;bottom:32px;width:3px;height:92px;
-  border-radius:3px;background:linear-gradient(90deg,#496f52,#87a36f);
-  transform-origin:bottom;transform:translateX(-50%) rotate(var(--r))
-}
-.bouquet .stem:before,.bouquet .stem:after{
-  content:'';position:absolute;width:25px;height:12px;border-radius:100% 0 100% 0;
-  background:#668a66
-}
-.bouquet .stem:before{left:-20px;top:44px;transform:rotate(24deg)}
-.bouquet .stem:after{right:-20px;top:68px;transform:rotate(210deg)}
-.bouquet .flower{
-  position:absolute;z-index:2;width:46px;height:46px;
-  left:var(--x);top:var(--y);transform:translate(-50%,-50%) scale(var(--s,1))
-}
-.bouquet .flower i{
-  position:absolute;left:17px;top:1px;width:12px;height:23px;
-  border-radius:60% 60% 45% 45%;background:linear-gradient(145deg,#d9b8ef,#9d63be);
-  transform-origin:6px 22px;transform:rotate(var(--p))
-}
-.bouquet .flower i:nth-child(1){--p:0deg}.bouquet .flower i:nth-child(2){--p:72deg}
-.bouquet .flower i:nth-child(3){--p:144deg}.bouquet .flower i:nth-child(4){--p:216deg}
-.bouquet .flower i:nth-child(5){--p:288deg}
-.bouquet .flower:after{
-  content:'';position:absolute;left:15px;top:15px;width:16px;height:16px;
-  border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1bc,#c99d52 75%);
-  box-shadow:0 0 0 2px rgba(105,65,105,.16)
-}
-.bouquet .wrap{
-  position:absolute;z-index:1;left:50%;bottom:2px;width:116px;height:82px;
-  transform:translateX(-50%);clip-path:polygon(50% 0,100% 33%,77% 100%,23% 100%,0 33%);
-  background:linear-gradient(145deg,#d8a8ca,#8e4f93);
-  border-bottom:3px solid #704178
-}
-.bouquet .wrap:after{
-  content:'';position:absolute;left:50%;top:25px;width:55px;height:3px;
-  background:rgba(255,226,244,.65);transform:translateX(-50%) rotate(-12deg)
-}
+.bouquet img{display:block;width:100%;height:auto}
 .wreath{position:relative;margin:0 auto 1.1em;color:var(--gold);font-size:clamp(2.5rem,8vw,4.5rem);letter-spacing:.18em;animation:glow 3s ease-in-out infinite}
 .sparkle{position:relative;color:var(--gold);animation:glow 2.8s ease-in-out infinite}
 @keyframes glow{50%{opacity:.45;transform:scale(1.06)}}
@@ -374,7 +381,7 @@ button{font:inherit}
   .wreath{margin-bottom:.7em;font-size:clamp(2rem,9vw,3rem)}
   .farewell-actions{gap:8px;margin-top:.9em}
   .farewell-actions .opening-button,.farewell-actions .close-button{padding:9px 13px;font-size:.57rem}
-  .bouquet{width:145px;height:132px;margin-top:10px;transform:scale(.9)}
+  .bouquet{width:min(72vw,230px);margin-top:10px}
   .paper-corner{transform:scale(.74);transform-origin:top left}
   .paper-corner--tr{transform:scale(.74) rotate(90deg);transform-origin:top right}
   .paper-corner--br{transform:scale(.74) rotate(180deg);transform-origin:bottom right}
@@ -409,10 +416,16 @@ button{font:inherit}
 <div class="intro" id="intro">
   <div class="intro-content">
     <p class="eyebrow">A Little Christmas Message for You...</p>
-    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your Christmas letter">
-      <span class="envelope-mark" aria-hidden="true"></span><span class="seal" aria-hidden="true">★</span>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Hold to open your Christmas letter">
+      <span class="envelope-mark" aria-hidden="true"></span><span class="seal" aria-hidden="true">★</span><span class="hold-ring" aria-hidden="true"></span>
     </div>
-    <button class="opening-button" id="openButton" type="button">Open Your Letter</button>
+    <div class="choice-prompt" id="choicePrompt">
+      <p class="choice-text" id="choiceText" aria-live="polite">DO YOU WANT TO OPEN THIS?</p>
+      <div class="choice-actions">
+        <button class="opening-button" id="openButton" type="button">YES</button>
+        <button class="no-button" id="noButton" type="button">NO</button>
+      </div>
+    </div>
   </div>
 </div>
 <div class="sparkle-effect" id="sparkleEffect" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -454,14 +467,7 @@ button{font:inherit}
       <button class="close-button" id="farewellCloseButton" type="button">Close Letter</button>
     </div>
     <div class="bouquet" aria-label="A cute ube flower bouquet" role="img">
-      <span class="stem" style="--r:-25deg"></span><span class="stem" style="--r:-10deg"></span>
-      <span class="stem" style="--r:8deg"></span><span class="stem" style="--r:24deg"></span>
-      <span class="flower" style="--x:40px;--y:55px;--s:.86"><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="flower" style="--x:68px;--y:38px;--s:1.05"><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="flower" style="--x:96px;--y:48px;--s:.92"><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="flower" style="--x:126px;--y:65px;--s:.82"><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="flower" style="--x:83px;--y:76px;--s:.98"><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="wrap"></span>
+      <img src="ube-bouquet.png" alt="Purple ube flower bouquet">
     </div>
   </div>
 </div>
@@ -473,10 +479,12 @@ button{font:inherit}
   const intro=$('intro'),envelope=$('envelope'),openButton=$('openButton'),
     sparkle=$('sparkleEffect'),layer=$('letterLayer'),card=$('letterCard'),
     closeButton=$('closeButton'),farewell=$('farewell'),readAgainButton=$('readAgainButton'),
+    noButton=$('noButton'),choiceText=$('choiceText'),
     farewellCloseButton=$('farewellCloseButton'),
     soundToggle=$('soundToggle'),backgroundMusic=$('backgroundMusic'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  let state='closed',soundOn=true,audio;
+  let state='closed',soundOn=true,audio,noCount=0;
+  let holdTimer;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,reducedMotion.matches?20:ms));
   function ctx(){
     if(!audio){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;audio=new C()}
@@ -517,6 +525,35 @@ button{font:inherit}
     await wait(900);
     intro.classList.add('hidden');card.scrollTop=0;chime();state='open';
   }
+  function beginHold(){
+    if(state!=='closed')return;
+    clearTimeout(holdTimer);envelope.classList.add('holding');
+    holdTimer=setTimeout(()=>{clearHold();openLetter()},850);
+  }
+  function clearHold(){
+    clearTimeout(holdTimer);envelope.classList.remove('holding');
+  }
+  function resetChoice(){
+    noCount=0;choiceText.textContent='DO YOU WANT TO OPEN THIS?';
+    noButton.classList.remove('no-moved-1','no-moved-2','no-gone');
+    noButton.disabled=false;noButton.setAttribute('aria-hidden','false');
+    openButton.classList.remove('yes-wants');
+  }
+  function handleNo(){
+    noCount++;
+    if(noCount===1){
+      choiceText.textContent='OPPS YOU MISSED!';
+      noButton.classList.add('no-moved-1');
+    }else if(noCount===2){
+      choiceText.textContent='WHYY :(( ';
+      noButton.classList.remove('no-moved-1');noButton.classList.add('no-moved-2');
+    }else{
+      choiceText.textContent='ONLY YES NOW!';
+      noButton.classList.remove('no-moved-2');noButton.classList.add('no-gone');
+      noButton.disabled=true;noButton.setAttribute('aria-hidden','true');
+      openButton.classList.add('yes-wants');
+    }
+  }
   async function closeLetter(){
     if(state!=='open')return;
     state='closing';closeButton.disabled=true;
@@ -538,10 +575,14 @@ button{font:inherit}
     farewell.classList.remove('show');farewell.setAttribute('aria-hidden','true');
     intro.classList.remove('hidden','leaving');
     openButton.disabled=false;envelope.removeAttribute('aria-disabled');
-    state='closed';
+    resetChoice();state='closed';
   }
   openButton.addEventListener('click',openLetter);
-  envelope.addEventListener('click',openLetter);
+  noButton.addEventListener('click',handleNo);
+  envelope.addEventListener('pointerdown',beginHold);
+  envelope.addEventListener('pointerup',clearHold);
+  envelope.addEventListener('pointerleave',clearHold);
+  envelope.addEventListener('pointercancel',clearHold);
   envelope.addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}
   });

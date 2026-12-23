@@ -424,11 +424,9 @@ button{font:inherit}
 .farewell.show .farewell-copy p:nth-of-type(1){animation-delay:.65s}
 .farewell.show .farewell-copy p:nth-of-type(2){animation-delay:.95s}
 .farewell.show .farewell-copy .again{animation-delay:1.25s}
-.farewell.show .farewell-copy .sparkle{animation-delay:1.55s}
 @keyframes bouquet-enter{to{opacity:1;transform:translateY(0)}}
 @keyframes bouquet-float{from{transform:translateY(0)}to{transform:translateY(-7px)}}
 @keyframes farewell-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.sparkle{position:relative;color:var(--gold-light);animation:glow 2.8s ease-in-out infinite}
 @keyframes glow{50%{opacity:.45;transform:scale(1.06)}}
 @media(max-width:600px){
   .christmas-splash span{
@@ -546,7 +544,7 @@ button{font:inherit}
     <h2>THANK YOU!</h2>
     <p>Thank you for taking a little time to open this Christmas surprise.</p>
     <p>May your days be filled with love, laughter, happiness, and beautiful memories.</p>
-    <p class="again">MERRY CHRISTMAS AGAIN! ❤️</p><div class="sparkle">✦ ✧ ✦</div>
+    <p class="again">MERRY CHRISTMAS AGAIN! ❤️</p>
     <div class="farewell-actions">
       <button class="opening-button" id="readAgainButton" type="button">Read Again</button>
       <button class="close-button" id="farewellCloseButton" type="button">Close Letter</button>
@@ -687,6 +685,18 @@ button{font:inherit}
     if(state!=='farewell')return;
     farewell.classList.remove('show');farewell.setAttribute('aria-hidden','true');
     farewell.style.display='none';
+    intro.style.opacity='0';
+    intro.style.transform='scale(.96)';
+    requestAnimationFrame(()=>{
+      intro.style.transition='opacity .45s var(--ease),transform .45s var(--ease)';
+      intro.style.opacity='1';
+      intro.style.transform='scale(1)';
+    });
+    setTimeout(()=>{
+      farewell.style.removeProperty('opacity');farewell.style.removeProperty('transform');
+      farewell.style.removeProperty('display');intro.style.removeProperty('opacity');
+      intro.style.removeProperty('transform');intro.style.removeProperty('transition');
+    },520);
     intro.classList.remove('hidden','leaving');
     openButton.disabled=false;envelope.removeAttribute('aria-disabled');
     resetChoice();state='closed';

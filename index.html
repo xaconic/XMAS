@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="A heartfelt Christmas letter greeting card.">
 <title>A Christmas Surprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --green:#082f24;--green-deep:#041d17;--red:#9f283b;--red-dark:#681526;
@@ -78,21 +81,33 @@ button{font:inherit}
 }
 .intro.leaving{opacity:0;transform:scale(.96);pointer-events:none}
 .intro.hidden{display:none}
-.intro-content{display:grid;justify-items:center;gap:clamp(12px,2vh,20px);transform:translateY(clamp(5px,3vh,35px))}
-.eyebrow{margin:0;color:var(--gold-light);font-size:clamp(.75rem,1.7vw,1rem);letter-spacing:.18em;text-transform:uppercase;text-align:center}
-.greeting-cycle{display:grid;place-items:center;width:min(82vw,390px);height:1.8em;overflow:hidden}
-.greeting-cycle span{
-  grid-area:1/1;opacity:0;transform:translateY(18px) scale(.92);
-  color:var(--gold-light);font-size:clamp(1.25rem,5vw,2rem);font-weight:bold;
-  letter-spacing:.14em;text-shadow:0 2px 16px rgba(201,157,82,.35);
-  animation:greeting-word 4.5s var(--ease) infinite
+.intro-content{
+  display:grid;justify-items:center;gap:clamp(12px,2vh,20px);
+  opacity:0;transform:translateY(clamp(5px,3vh,35px));
+  animation:intro-reveal .8s var(--ease) 4.5s forwards
 }
-.greeting-cycle span:nth-child(2){animation-delay:-3s}
-.greeting-cycle span:nth-child(3){animation-delay:-1.5s}
+@keyframes intro-reveal{to{opacity:1;transform:translateY(clamp(5px,3vh,35px))}}
+.eyebrow{margin:0;color:var(--gold-light);font-size:clamp(.75rem,1.7vw,1rem);letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.christmas-splash{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+  overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse at center,#124936 0,#082f24 48%,#041d17 100%);
+  animation:splash-away 4.5s ease forwards
+}
+.christmas-splash span{
+  position:absolute;opacity:0;transform:translateY(22px) scale(.9);
+  color:var(--gold-light);font-family:'Mountains of Christmas',Georgia,serif;
+  font-size:clamp(3.2rem,15vw,8rem);font-weight:700;letter-spacing:.08em;
+  text-shadow:0 4px 28px rgba(201,157,82,.42);
+  animation:greeting-word 4.5s var(--ease) forwards
+}
+.christmas-splash span:nth-child(2){animation-delay:1.5s}
+.christmas-splash span:nth-child(3){animation-delay:3s}
+@keyframes splash-away{0%,94%{opacity:1}100%{opacity:0}}
 @keyframes greeting-word{
-  0%,8%{opacity:0;transform:translateY(18px) scale(.92)}
+  0%,8%{opacity:0;transform:translateY(22px) scale(.9)}
   12%,30%{opacity:1;transform:translateY(0) scale(1)}
-  33%,100%{opacity:0;transform:translateY(-18px) scale(.92)}
+  33%,100%{opacity:0;transform:translateY(-22px) scale(.9)}
 }
 .envelope{
   position:relative;width:min(78vw,390px);height:calc(min(78vw,390px)*.66);
@@ -390,12 +405,10 @@ button{font:inherit}
 <div class="snow" id="snow" aria-hidden="true"></div><div class="stars" id="stars" aria-hidden="true"></div>
 <button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute sound effects" aria-pressed="true">♪</button>
 <section class="experience" aria-label="Christmas letter greeting card">
+<div class="christmas-splash" aria-hidden="true"><span>HI</span><span>NAMAMASKO</span><span>PO</span></div>
 <div class="intro" id="intro">
   <div class="intro-content">
     <p class="eyebrow">A Little Christmas Message for You...</p>
-    <div class="greeting-cycle" aria-label="Hi, Namamasko Po">
-      <span>HI</span><span>NAMAMASKO</span><span>PO</span>
-    </div>
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your Christmas letter">
       <span class="envelope-mark" aria-hidden="true"></span><span class="seal" aria-hidden="true">★</span>
     </div>

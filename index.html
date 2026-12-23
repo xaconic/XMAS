@@ -108,7 +108,8 @@ button{font:inherit}
 .christmas-splash span{
   position:absolute;opacity:0;
   color:var(--gold-light);font-family:'Mountains of Christmas',Georgia,serif;
-  font-size:clamp(3.2rem,15vw,8rem);font-weight:700;letter-spacing:.08em;
+  max-width:92vw;font-size:clamp(2.1rem,11vw,6.5rem);font-weight:700;
+  letter-spacing:.06em;line-height:1;white-space:nowrap;
   text-shadow:0 4px 28px rgba(201,157,82,.42);
   animation:greeting-word 4.5s cubic-bezier(.4,0,.2,1) forwards
 }
@@ -397,6 +398,15 @@ button{font:inherit}
 .sparkle{position:relative;color:var(--gold-light);animation:glow 2.8s ease-in-out infinite}
 @keyframes glow{50%{opacity:.45;transform:scale(1.06)}}
 @media(max-width:600px){
+  .christmas-splash span{
+    max-width:96vw;font-size:clamp(1.85rem,10.5vw,4.2rem);
+    letter-spacing:.04em
+  }
+  .intro-content{gap:clamp(9px,1.8vh,15px)}
+  .eyebrow{font-size:clamp(.68rem,3.2vw,.88rem);letter-spacing:.12em}
+  .envelope{width:min(82vw,340px)}
+  .choice-text{font-size:clamp(.95rem,4.5vw,1.25rem)}
+  .choice-actions{width:min(82vw,240px)}
   .ornament{transform:scale(.75)}
   .letter-card{width:min(82vw,350px);height:min(76dvh,500px);padding:22px 19px}
   .copy{font-size:clamp(.78rem,3.8vw,.94rem);line-height:1.28}.copy p{margin:.38em 0}
@@ -417,13 +427,26 @@ button{font:inherit}
   .farewell-actions .opening-button,.farewell-actions .close-button{padding:9px 13px;font-size:.57rem}
   .bouquet{width:min(78vw,275px);margin:0 auto 10px}
 }
+@media(max-width:360px){
+  .christmas-splash span{font-size:clamp(1.55rem,9.8vw,2.25rem)}
+  .envelope{width:min(84vw,300px)}
+  .choice-actions{width:220px}
+  .choice-actions .opening-button,.choice-actions .no-button{min-width:78px;padding:9px 14px}
+}
 @media(max-height:520px){
+  .christmas-splash span{font-size:clamp(1.75rem,8.5vw,3.4rem)}
+  .intro-content{gap:8px}
+  .envelope{width:min(68vw,310px)}
+  .choice-actions{height:50px}
   .letter-card{height:min(82dvh,344px);padding:18px 22px}
   .copy{font-size:.72rem;line-height:1.18}.copy p{margin:.28em 0}
   .letter-header h1{margin:.18em 0;font-size:1.2rem}.rule{margin-bottom:.38em}
   .bottom-ornament{min-height:17px;padding-top:.1em}
   .close-button{padding:8px 18px}
   .letter-composition{gap:16px}
+}
+@media(max-width:600px) and (orientation:portrait){
+  .christmas-splash span{font-size:min(10.5vw,4.2rem)}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}

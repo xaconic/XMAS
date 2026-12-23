@@ -66,14 +66,6 @@ button{font:inherit}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
 .star{top:calc(10% + var(--top));color:var(--gold-light);animation:drift var(--d) ease-in-out var(--delay) infinite alternate}
 @keyframes drift{to{transform:translate3d(var(--drift),24px,0) rotate(30deg) scale(1.3);opacity:.25}}
-.sound-toggle{
-  position:absolute;right:18px;top:18px;z-index:35;width:38px;height:38px;
-  display:grid;place-items:center;border:1px solid rgba(239,217,154,.78);border-radius:50%;
-  background:rgba(4,29,23,.72);color:var(--gold-light);cursor:pointer;
-  box-shadow:0 4px 16px rgba(0,0,0,.28),inset 0 0 0 3px rgba(201,157,82,.08);
-  transition:transform .2s,background .2s
-}
-.sound-toggle:hover{transform:scale(1.06);background:rgba(10,64,48,.92)}
 .song-subtitle{
   position:absolute;left:50%;bottom:0;z-index:32;
   width:100%;padding:10px 18px 18px;
@@ -506,26 +498,94 @@ button{font:inherit}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
+<style>
+  /* richer upper Christmas canopy */
+  .page:before { background:
+    radial-gradient(circle at 18% 25%,rgba(197,234,207,.42) 0 1px,transparent 2px),
+    radial-gradient(circle at 75% 68%,rgba(197,234,207,.32) 0 1px,transparent 2px),
+    radial-gradient(ellipse at 50% 2%,rgba(196,148,64,.13),transparent 34%);
+    background-size:125px 115px,180px 170px,100% 100%; }
+  .top-holly { position:absolute; z-index:4; top:clamp(22px,5vh,58px); width:150px; height:62px; pointer-events:none; opacity:.9; }
+  .top-holly-left { left:-8px; transform:rotate(-8deg); }.top-holly-right { right:-8px; transform:scaleX(-1) rotate(-8deg); }
+  .top-holly:before { content:''; position:absolute; left:0; top:35px; width:145px; height:3px; border-radius:50%; background:linear-gradient(90deg,#315d45,#6f906f 60%,transparent); transform:rotate(-14deg); }
+  .top-holly i { position:absolute; width:45px; height:16px; border-radius:100% 0 100% 0; background:linear-gradient(135deg,#6f906f,#214d37); box-shadow:0 0 0 1px rgba(239,217,154,.18); transform:rotate(-25deg); }
+  .top-holly i:nth-child(1){left:25px;top:19px}.top-holly i:nth-child(2){left:57px;top:30px;transform:rotate(25deg)}
+  .top-holly b { position:absolute; width:12px; height:12px; border-radius:50%; background:radial-gradient(circle at 32% 28%,#ef6a64,#851629 72%); box-shadow:0 0 8px rgba(206,52,70,.45); }
+  .top-holly b:nth-child(3){left:72px;top:17px}.top-holly b:nth-child(4){left:88px;top:27px}
+  .hanging-star { position:absolute; z-index:2; top:clamp(118px,18vh,178px); color:var(--gold-light); font-size:clamp(1rem,2vw,1.5rem); text-shadow:0 0 14px rgba(239,217,154,.6); animation:star-sway 4.5s ease-in-out infinite; }
+  .hanging-star:before { content:''; position:absolute; left:50%; bottom:100%; height:clamp(34px,7vh,70px); border-left:1px solid rgba(214,179,106,.38); }
+  .hanging-star-left{left:18%;}.hanging-star-right{right:18%;animation-delay:-2.2s}
+  @keyframes star-sway{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(8deg) translateY(7px)}}
+  .envelope-stage { position:relative; width:min(78vw,390px); height:calc(min(78vw,390px)*.66); perspective:1100px; animation:envelope-float 4.8s ease-in-out infinite; }
+  @keyframes envelope-float { 0%,100%{transform:translateY(0) rotateZ(-.4deg)} 50%{transform:translateY(-9px) rotateZ(.5deg)} }
+  .envelope { overflow:visible; perspective:1100px; transform-style:preserve-3d; }
+  .envelope { animation:none; }
+  .envelope:after { inset:0; border-radius:inherit; background:linear-gradient(115deg,transparent 35%,rgba(255,225,175,.24) 48%,transparent 61%); background-size:260% 100%; transform:none; animation:envelope-shine-contained 5.5s ease-in-out infinite; }
+  @keyframes envelope-shine-contained { 0%,58%{background-position:-130% 0} 78%,100%{background-position:130% 0} }
+  .envelope-back,.envelope-fold,.envelope-pocket { position:absolute; inset:0; display:block; border-radius:6px; pointer-events:none; }
+  .envelope-back { z-index:1; border:1px solid rgba(239,217,154,.5); background:linear-gradient(145deg,#b12a40,#86192d 72%); box-shadow:inset 0 -16px 24px rgba(50,5,14,.22),12px 20px 35px rgba(0,0,0,.32); }
+  .envelope-fold { z-index:3; background:linear-gradient(135deg,#8b1d31,#b72c42); filter:drop-shadow(0 2px 2px rgba(50,5,14,.2)); }
+  .envelope-fold-left{clip-path:polygon(0 0,0 100%,52% 50%)}.envelope-fold-right{clip-path:polygon(100% 0,100% 100%,48% 50%)}
+  .envelope-fold-bottom{z-index:6;clip-path:polygon(0 100%,100% 100%,50% 42%);background:linear-gradient(165deg,rgba(255,255,255,.08),transparent 35%),#992039}
+  .envelope-pocket{z-index:7;box-shadow:inset 0 -12px 20px rgba(50,5,14,.2)}
+  .envelope-flap{position:absolute;z-index:9;top:0;left:0;width:100%;height:64%;display:block;transform-origin:50% 0;transform-style:preserve-3d;transform:rotateX(0deg);will-change:transform;pointer-events:none}
+  .flap-face{position:absolute;inset:0;display:block;backface-visibility:hidden}
+  .flap-front{clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(155deg,rgba(255,255,255,.11),transparent 48%),#ad263b;filter:drop-shadow(0 6px 7px rgba(45,4,12,.22))}
+  .flap-back{clip-path:polygon(0 100%,100% 100%,50% 0);transform:rotateX(180deg);background:linear-gradient(145deg,#fff9ef,#ead8bf);filter:drop-shadow(0 7px 8px rgba(44,14,20,.25))}
+  .envelope-flap.flap-behind{z-index:2}.envelope-seal{position:absolute;z-index:12;top:43%;left:50%;transform:translate(-50%,-50%)}
+  .envelope:hover{transform:translateY(-7px) rotateX(2deg) rotateY(-2deg) scale(1.015);box-shadow:0 24px 52px rgba(0,0,0,.5),0 0 30px rgba(201,157,82,.18),inset 0 -16px 24px rgba(50,5,14,.2)}
+  .envelope.holding{transform:translateY(-8px) rotateX(3deg) rotateY(-3deg) scale(1.045);box-shadow:0 28px 60px rgba(0,0,0,.55),0 0 44px rgba(239,217,154,.3),inset 0 -16px 24px rgba(50,5,14,.2);animation:envelope-hold 1.1s ease-in-out infinite alternate}
+  @keyframes envelope-hold{to{transform:translateY(-12px) rotateX(-2deg) rotateY(3deg) scale(1.055)}}
+  .opening-button,.close-button,.no-button{position:relative;overflow:hidden;isolation:isolate;transition:transform .22s var(--ease),box-shadow .22s ease,filter .22s ease,background .22s ease}
+  .opening-button:before,.close-button:before,.no-button:before{content:'';position:absolute;z-index:-1;inset:-30% -70%;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);transform:translateX(-70%);transition:transform .55s ease}
+  .opening-button:hover:before,.close-button:hover:before,.no-button:hover:before{transform:translateX(70%)}
+  .opening-button:hover,.close-button:hover,.no-button:hover{filter:brightness(1.08);box-shadow:0 12px 28px rgba(0,0,0,.3),0 0 18px rgba(239,217,154,.18)}
+  .opening-button:active,.close-button:active,.no-button:active{transform:translateY(1px) scale(.96);filter:brightness(.96)}
+  .opening-button:focus-visible,.close-button:focus-visible,.no-button:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
+  .copy { font-family: Georgia,'Times New Roman',serif; font-size:clamp(.78rem,1.8vw,.96rem); line-height:1.48; letter-spacing:.005em; }
+  .copy .greeting { font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive; font-size:1.08em; }
+  .copy .closing { font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive; font-size:1.12em; }
+  .letter-card { height:min(80dvh,640px); }
+  .copy { font-size:clamp(.75rem,1.7vw,.9rem); line-height:1.42; }
+  .copy p { margin:.42em 0; }
+  .copy .closing { margin-top:.65em; padding-top:.35em; }
+  .farewell-copy { position:relative; z-index:3; opacity:1; }
+  .farewell-copy h2,.farewell-copy p { position:relative; z-index:5; display:block; opacity:1!important; color:var(--cream); transform:none!important; animation:none!important; }
+  html,body,.page,.page * { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  img { -webkit-user-drag:none; user-drag:none; }
+  @media(max-width:600px){.letter-card{height:min(78dvh,540px)}.copy{font-size:clamp(.7rem,2.8vw,.82rem);line-height:1.36}.copy p{margin:.34em 0}}
+  @media(max-width:600px){.top-holly{transform:scale(.78);transform-origin:top left}.top-holly-right{transform:scaleX(-1) scale(.78);transform-origin:top right}.hanging-star-left{left:10%}.hanging-star-right{right:10%}.farewell{justify-content:flex-start;padding-top:clamp(28px,7vh,58px)}.farewell .bouquet{width:min(58vw,220px);margin-bottom:8px}.farewell-copy{width:min(94vw,560px)}}
+</style>
 </head>
 <body>
-<audio id="backgroundMusic" src="christmas-background.mp3" preload="auto"></audio>
+<audio id="backgroundMusic" src="christmas-background.mp3" preload="auto" autoplay loop></audio>
 <main class="page">
 <div class="wire" aria-hidden="true"></div>
+<div class="top-holly top-holly-left" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
+<div class="top-holly top-holly-right" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
+<div class="hanging-star hanging-star-left" aria-hidden="true">✦</div><div class="hanging-star hanging-star-right" aria-hidden="true">✧</div>
 <i class="bulb" style="--color:#D6B36A;--delay:-.2s"></i><i class="bulb" style="--color:#A51F32;--delay:-1.1s"></i>
 <i class="bulb" style="--color:#FFF5E6;--delay:-1.7s"></i><i class="bulb" style="--color:#D6B36A;--delay:-.7s"></i>
 <i class="bulb" style="--color:#A51F32;--delay:-2.1s"></i><i class="bulb" style="--color:#FFF5E6;--delay:-1.3s"></i>
 <i class="bulb" style="--color:#D6B36A;--delay:-.4s"></i><i class="bulb" style="--color:#A51F32;--delay:-1.5s"></i>
 <div class="ornament gold" aria-hidden="true"></div><div class="ornament red" aria-hidden="true"></div>
 <div class="snow" id="snow" aria-hidden="true"></div><div class="stars" id="stars" aria-hidden="true"></div>
-<button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute music" aria-pressed="true">♪</button>
 <div class="song-subtitle" id="songSubtitle" aria-live="polite"></div>
 <section class="experience" aria-label="Christmas letter greeting card">
 <div class="christmas-splash" aria-hidden="true"><span>HI, KAMUSTA?</span><span>HAPPY PASKO</span><span> HEHEH</span></div>
 <div class="intro" id="intro">
   <div class="intro-content">
     <p class="eyebrow" id="introHeading">A Little Christmas Surprise for You...</p>
+    <div class="envelope-stage">
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Hold to open your Christmas letter">
-      <span class="envelope-mark" aria-hidden="true"></span><span class="seal" aria-hidden="true">★</span><span class="hold-ring" aria-hidden="true"></span>
+      <span class="envelope-back" aria-hidden="true"></span>
+      <span class="envelope-fold envelope-fold-left" aria-hidden="true"></span>
+      <span class="envelope-fold envelope-fold-right" aria-hidden="true"></span>
+      <span class="envelope-fold envelope-fold-bottom" aria-hidden="true"></span>
+      <span class="envelope-pocket" aria-hidden="true"></span>
+      <span class="envelope-flap" id="envelopeFlap" aria-hidden="true"><span class="flap-face flap-front"></span><span class="flap-face flap-back"></span></span>
+      <span class="envelope-seal seal" aria-hidden="true">★</span><span class="hold-ring" aria-hidden="true"></span>
+    </div>
     </div>
     <div class="choice-prompt" id="choicePrompt">
       <p class="choice-text" id="choiceText" aria-live="polite">DO YOU WANT TO OPEN THIS?</p>
@@ -548,10 +608,10 @@ button{font:inherit}
         <header class="letter-header"><div class="stars" aria-hidden="true">✦ · ✦ · ✦</div><h1>Merry Christmas!</h1><div class="rule"></div></header>
         <div class="copy">
           <p class="greeting">To my wonderful friends,</p>
-          <p>As another Christmas arrives, I just want to remind you how grateful I am to have you in my life. Thank you for the laughter, memories, random conversations, and little moments that made this year special.</p>
-          <p>May your Christmas be filled with genuine happiness, peaceful moments, unforgettable memories, and the love of the people who matter most.</p>
-          <p>No matter where life takes us, I hope we continue making beautiful memories together.</p>
-          <p>Wishing you all a wonderful Christmas and a blessed New Year!</p>
+          <p>Christmas always makes me pause and feel grateful for the people who make ordinary days brighter. Thank you for the laughs, the little check-ins, the random conversations, and all the memories we keep making.</p>
+          <p>I hope this season gives you slow mornings, full hearts, good food, and plenty of reasons to smile. Most of all, I hope you feel surrounded by people who truly care about you.</p>
+          <p>Wherever the next year takes us, I’m glad our paths crossed. Here’s to more honest talks, silly moments, and beautiful memories together.</p>
+          <p>Wishing you a warm, happy Christmas and a New Year that feels kind to you.</p>
           <p class="closing">Sincerely,<br>from Friend ❤️</p>
         </div>
         <div class="bottom-ornament" aria-hidden="true"><span class="pine">❧</span><span class="wax-seal">✦</span><span class="pine">❧</span></div>
@@ -570,7 +630,6 @@ button{font:inherit}
     <p>May your days be filled with love, laughter, happiness, and beautiful memories.</p>
     <p class="again">MERRY CHRISTMAS AGAIN! ❤️</p>
     <div class="farewell-actions">
-      <button class="opening-button" id="readAgainButton" type="button">Read Again</button>
       <button class="close-button" id="farewellCloseButton" type="button">Close Letter</button>
     </div>
   </div>
@@ -580,15 +639,16 @@ button{font:inherit}
 <script>
 (()=>{
   const $=id=>document.getElementById(id);
-  const intro=$('intro'),envelope=$('envelope'),openButton=$('openButton'),
+  const intro=$('intro'),envelope=$('envelope'),flap=$('envelopeFlap'),openButton=$('openButton'),
     sparkle=$('sparkleEffect'),layer=$('letterLayer'),card=$('letterCard'),
-    closeButton=$('closeButton'),farewell=$('farewell'),readAgainButton=$('readAgainButton'),
+    closeButton=$('closeButton'),farewell=$('farewell'),
     noButton=$('noButton'),choiceText=$('choiceText'),choiceActions=$('choiceActions'),
     choicePrompt=$('choicePrompt'),introHeading=$('introHeading'),
     farewellCloseButton=$('farewellCloseButton'),
-    backgroundMusic=$('backgroundMusic'),songSubtitle=$('songSubtitle'),soundToggle=$('soundToggle'),
+    backgroundMusic=$('backgroundMusic'),songSubtitle=$('songSubtitle'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let state='closed',soundOn=true,audio,noCount=0;
+  card.querySelector('.closing').innerHTML='With love,<br>Your Friend ❤️';
   let holdTimer;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,reducedMotion.matches?20:ms));
   function ctx(){
@@ -615,9 +675,15 @@ button{font:inherit}
   }
   function chime(){tone(523,0,.4,.035);tone(659,.15,.38,.03);tone(784,.3,.5,.025)}
   function burst(){sparkle.classList.remove('show');void sparkle.offsetWidth;sparkle.classList.add('show')}
+  function animateFlap(from,to,duration){
+    const animation=flap.animate([{transform:from},{transform:to}],{
+      duration:reducedMotion.matches?20:duration,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'
+    });
+    return animation.finished.catch(()=>{});
+  }
   function startMusic(){
     backgroundMusic.volume=.32;
-    backgroundMusic.muted=true;
+    backgroundMusic.muted=false;
     backgroundMusic.play().catch(error=>console.error('Unable to play background music:',error));
     backgroundMusic.removeEventListener('timeupdate',syncSubtitle);
     backgroundMusic.addEventListener('timeupdate',syncSubtitle);
@@ -628,16 +694,13 @@ button{font:inherit}
     songSubtitle.textContent=show?'YOU':'';
     songSubtitle.classList.toggle('show',show);
   }
-  function enableMusicOnInteraction(){
-    if(!soundOn)return;
-    backgroundMusic.muted=false;
-  }
   async function openLetter(){
     if(state!=='closed')return;
     state='opening';openButton.disabled=true;
     envelope.setAttribute('aria-disabled','true');
-    intro.classList.add('leaving');rustle(.24);tone(110,0,.13,.03);
-    await wait(760);burst();await wait(80);
+    rustle(.24);tone(110,0,.13,.03);
+    await wait(260);await animateFlap('rotateX(0deg)','rotateX(-112deg)',1200);flap.classList.add('flap-behind');
+    intro.classList.add('leaving');burst();await wait(80);
     layer.classList.add('active');layer.setAttribute('aria-hidden','false');
     requestAnimationFrame(()=>layer.classList.add('visible'));
     await wait(3000);
@@ -692,19 +755,12 @@ button{font:inherit}
     if(state!=='open')return;
     state='closing';closeButton.disabled=true;
     layer.classList.add('closing');layer.classList.remove('visible');rustle(.5);
-    await wait(1300);burst();await wait(200);
+    await wait(520);intro.classList.remove('hidden','leaving');flap.classList.remove('flap-behind');
+    await animateFlap('rotateX(-112deg)','rotateX(0deg)',1200);burst();await wait(200);intro.classList.add('hidden');
     layer.classList.remove('active','closing');layer.setAttribute('aria-hidden','true');
     farewell.style.removeProperty('display');
     farewell.classList.add('show');farewell.setAttribute('aria-hidden','false');
     closeButton.disabled=false;state='farewell';tone(740,0,.3,.025);tone(988,.08,.4,.02);
-  }
-  function readAgain(){
-    if(state!=='farewell')return;
-    farewell.style.removeProperty('display');
-    farewell.classList.remove('show');farewell.setAttribute('aria-hidden','true');
-    intro.classList.remove('hidden','leaving');
-    openButton.disabled=false;envelope.removeAttribute('aria-disabled');
-    state='closed';openLetter();
   }
   function closeFarewell(){
     if(state!=='farewell')return;
@@ -728,7 +784,6 @@ button{font:inherit}
     },500);
   }
   startMusic();
-  document.addEventListener('pointerdown',enableMusicOnInteraction,{once:true});
   openButton.addEventListener('click',chooseYes);
   noButton.addEventListener('click',handleNo);
   envelope.addEventListener('pointerdown',beginHold);
@@ -742,14 +797,11 @@ button{font:inherit}
     if(e.key==='Enter'||e.key===' ')clearHold();
   });
   closeButton.addEventListener('click',closeLetter);
-  readAgainButton.addEventListener('click',readAgain);
   farewellCloseButton.addEventListener('click',closeFarewell);
-  soundToggle.addEventListener('click',()=>{
-    soundOn=!soundOn;backgroundMusic.muted=!soundOn;
-    soundToggle.textContent=soundOn?'♪':'×';
-    soundToggle.setAttribute('aria-pressed',String(soundOn));
-    soundToggle.setAttribute('aria-label',soundOn?'Mute music':'Unmute music');
-  });
+  document.addEventListener('selectstart',event=>event.preventDefault());
+  document.addEventListener('copy',event=>event.preventDefault());
+  document.addEventListener('cut',event=>event.preventDefault());
+  document.addEventListener('dragstart',event=>event.preventDefault());
   function particles(){
     const f=document.createDocumentFragment();
     for(let i=0;i<(innerWidth<600?30:52);i++){

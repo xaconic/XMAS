@@ -379,15 +379,6 @@ button{font:inherit}
 .close-button:focus-visible,.opening-button:focus-visible,.envelope:focus-visible{
   outline:2px solid var(--gold-light);outline-offset:3px
 }
-.music-toggle{
-  position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:40;
-  width:42px;height:42px;padding:8px;border:1px solid var(--gold);border-radius:50%;
-  color:var(--cream);background:linear-gradient(180deg,#92263a,#681526);
-  box-shadow:0 6px 18px rgba(0,0,0,.32);font-size:1rem;font-weight:700;
-  display:grid;place-items:center;
-  cursor:pointer;touch-action:manipulation
-}
-.music-toggle:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
 #tiktokMusic.music-fallback{
   position:fixed!important;z-index:39!important;left:auto!important;top:auto!important;
   right:max(12px,env(safe-area-inset-right))!important;bottom:max(60px,env(safe-area-inset-bottom))!important;
@@ -621,9 +612,6 @@ button{font:inherit}
   loading="eager"
   style="position:fixed;width:1px;height:1px;left:-2px;bottom:-2px;border:0;opacity:0;pointer-events:none"
   aria-hidden="true"></iframe>
-<button id="musicButton" class="music-toggle" type="button" aria-label="Play background music" aria-pressed="false">
-  <span aria-hidden="true">♫</span>
-</button>
 <main class="page">
 <div class="wire" aria-hidden="true"></div>
 <div class="top-holly top-holly-left" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
@@ -710,7 +698,6 @@ button{font:inherit}
     choicePrompt=$('choicePrompt'),introHeading=$('introHeading'),
     farewellCloseButton=$('farewellCloseButton'),
     musicPlayer=$('tiktokMusic'),
-    musicButton=$('musicButton'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let state='closed',soundOn=true,audio,noCount=0;
   let musicRequested=true,musicPlaying=false,userRequestedMusic=false,musicFallbackTimer;
@@ -750,36 +737,25 @@ button{font:inherit}
     musicRequested=true;
     musicPlayer.contentWindow.postMessage({type:'play',value:'','x-tiktok-player':true},'*');
   }
-  function pauseMusic(){
-    musicRequested=false;
-    musicPlayer.contentWindow.postMessage({type:'pause',value:'','x-tiktok-player':true},'*');
-    updateMusicState(false);
-  }
   function showMusicFallback(){
     if(!userRequestedMusic||musicPlaying)return;
     musicPlayer.classList.add('music-fallback');
     musicPlayer.setAttribute('aria-hidden','false');
-    musicButton.setAttribute('aria-label','Start music in the TikTok player');
   }
   function requestMusicFromUser(){
     userRequestedMusic=true;
     musicPlayer.classList.remove('music-fallback');
     musicPlayer.setAttribute('aria-hidden','true');
-    musicButton.setAttribute('aria-label','Starting background music');
     clearTimeout(musicFallbackTimer);
     musicFallbackTimer=setTimeout(showMusicFallback,1800);
     playMusic();
   }
   function updateMusicState(playing){
     musicPlaying=playing;
-    musicButton.setAttribute('aria-pressed',String(playing));
     if(playing){
       clearTimeout(musicFallbackTimer);
       musicPlayer.classList.remove('music-fallback');
       musicPlayer.setAttribute('aria-hidden','true');
-      musicButton.setAttribute('aria-label','Pause background music');
-    }else if(!musicPlayer.classList.contains('music-fallback')){
-      musicButton.setAttribute('aria-label','Play background music');
     }
   }
   window.addEventListener('message',event=>{
@@ -796,21 +772,14 @@ button{font:inherit}
     if(musicRequested)playMusic();
   });
   document.addEventListener('pointerdown',event=>{
-    if(!musicButton.contains(event.target)&&!musicPlaying)requestMusicFromUser();
+    if(!musicPlaying)requestMusicFromUser();
   },{capture:true,once:true});
-  musicButton.addEventListener('click',()=>{
-    if(musicPlaying){
-      pauseMusic();
-    }else{
-      requestMusicFromUser();
-    }
-  });
   document.addEventListener('visibilitychange',()=>{
     if(!document.hidden&&musicRequested&&!musicPlaying)playMusic();
   });
   async function openLetter(){
     if(state!=='closed')return;
-    state='opening';openButton.disabled=true;musicButton.hidden=true;
+    state='opening';openButton.disabled=true;
     envelope.setAttribute('aria-disabled','true');
     rustle(.24);tone(110,0,.13,.03);
     await wait(260);await animateFlap('rotateX(0deg)','rotateX(-112deg)',1200);flap.classList.add('flap-behind');
@@ -895,7 +864,7 @@ button{font:inherit}
     setTimeout(()=>{
       intro.style.removeProperty('opacity');intro.style.removeProperty('transform');
       intro.style.removeProperty('transition');introHeading.textContent='A LITTLE CHRISTMAS SURPRISE FOR YOU...';
-      openButton.disabled=false;envelope.removeAttribute('aria-disabled');musicButton.hidden=false;
+      openButton.disabled=false;envelope.removeAttribute('aria-disabled');
       resetChoice();farewellCloseButton.disabled=false;state='closed';
     },500);
   }

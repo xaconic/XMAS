@@ -668,7 +668,7 @@ button{font:inherit}
     musicPlayer=$('tiktokMusic'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let state='closed',soundOn=true,audio,noCount=0;
-  let musicReady=false,musicRequested=true,musicPlaying=false;
+  let musicRequested=true,musicPlaying=false;
   let holdTimer;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,reducedMotion.matches?20:ms));
   function ctx(){
@@ -703,16 +703,18 @@ button{font:inherit}
   }
   function playMusic(){
     musicRequested=true;
-    if(musicReady)musicPlayer.contentWindow.postMessage({type:'play',value:'','x-tiktok-player':true},'*');
+    musicPlayer.contentWindow.postMessage({type:'play',value:'','x-tiktok-player':true},'*');
   }
   window.addEventListener('message',event=>{
     if(event.origin!=='https://www.tiktok.com'||event.source!==musicPlayer.contentWindow)return;
-    if(event.data&&event.data.type==='onPlayerReady'){
-      musicReady=true;
+    if(event.data==='[tea-sdk]ready'||(event.data&&event.data.type==='onPlayerReady')){
       if(musicRequested)playMusic();
     }else if(event.data&&event.data.type==='onStateChange'){
       musicPlaying=event.data.value===1;
     }
+  });
+  musicPlayer.addEventListener('load',()=>{
+    if(musicRequested)playMusic();
   });
   document.addEventListener('pointerdown',()=>{
     if(!musicPlaying)playMusic();

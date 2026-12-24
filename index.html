@@ -379,6 +379,21 @@ button{font:inherit}
 .close-button:focus-visible,.opening-button:focus-visible,.envelope:focus-visible{
   outline:2px solid var(--gold-light);outline-offset:3px
 }
+.music-toggle{
+  position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:40;
+  min-height:40px;padding:8px 13px;border:1px solid var(--gold);border-radius:999px;
+  color:var(--cream);background:linear-gradient(180deg,#92263a,#681526);
+  box-shadow:0 6px 18px rgba(0,0,0,.32);font-size:.72rem;font-weight:700;letter-spacing:.03em;
+  cursor:pointer;touch-action:manipulation
+}
+.music-toggle:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+#tiktokMusic.music-fallback{
+  position:fixed!important;z-index:39!important;left:auto!important;top:auto!important;
+  right:max(12px,env(safe-area-inset-right))!important;bottom:max(60px,env(safe-area-inset-bottom))!important;
+  width:min(280px,78vw)!important;height:min(390px,55dvh)!important;
+  border:1px solid var(--gold)!important;border-radius:8px;opacity:1!important;
+  pointer-events:auto!important;background:#1a080d
+}
 .farewell{
   position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:clamp(18px,4vw,48px);overflow-y:auto;text-align:center;opacity:0;pointer-events:none;
@@ -599,12 +614,15 @@ button{font:inherit}
 </head>
 <body>
 <iframe id="tiktokMusic" title="Christmas background music"
-  src="https://www.tiktok.com/player/v1/7718290946051378484?autoplay=1&amp;loop=1&amp;controls=0&amp;music_info=0&amp;description=0"
-  allow="autoplay *; encrypted-media *; picture-in-picture *"
+  src="https://www.tiktok.com/player/v1/7718290946051378484?autoplay=1&amp;loop=1&amp;controls=1&amp;music_info=0&amp;description=0"
+  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
   data-tiktok-url="https://www.tiktok.com/@vqh102380/video/7718290946051378484"
   loading="eager"
   style="position:fixed;width:1px;height:1px;left:-2px;bottom:-2px;border:0;opacity:0;pointer-events:none"
   aria-hidden="true"></iframe>
+<button id="musicButton" class="music-toggle" type="button" aria-label="Play background music" aria-pressed="false">
+  <span aria-hidden="true">♫</span> <span id="musicStatus" aria-live="polite">Tap for music</span>
+</button>
 <main class="page">
 <div class="wire" aria-hidden="true"></div>
 <div class="top-holly top-holly-left" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
@@ -691,9 +709,10 @@ button{font:inherit}
     choicePrompt=$('choicePrompt'),introHeading=$('introHeading'),
     farewellCloseButton=$('farewellCloseButton'),
     musicPlayer=$('tiktokMusic'),
+    musicButton=$('musicButton'),musicStatus=$('musicStatus'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let state='closed',soundOn=true,audio,noCount=0;
-  let musicRequested=true,musicPlaying=false;
+  let musicRequested=true,musicPlaying=false,userRequestedMusic=false,musicFallbackTimer;
   let holdTimer;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,reducedMotion.matches?20:ms));
   function ctx(){
@@ -730,26 +749,71 @@ button{font:inherit}
     musicRequested=true;
     musicPlayer.contentWindow.postMessage({type:'play',value:'','x-tiktok-player':true},'*');
   }
+  function pauseMusic(){
+    musicRequested=false;
+    musicPlayer.contentWindow.postMessage({type:'pause',value:'','x-tiktok-player':true},'*');
+    updateMusicState(false);
+  }
+  function showMusicFallback(){
+    if(!userRequestedMusic||musicPlaying)return;
+    musicPlayer.classList.add('music-fallback');
+    musicPlayer.setAttribute('aria-hidden','false');
+    musicStatus.textContent='Tap player to start';
+    musicButton.setAttribute('aria-label','Start music in the TikTok player');
+  }
+  function requestMusicFromUser(){
+    userRequestedMusic=true;
+    musicPlayer.classList.remove('music-fallback');
+    musicPlayer.setAttribute('aria-hidden','true');
+    musicStatus.textContent='Starting music...';
+    musicButton.setAttribute('aria-label','Starting background music');
+    clearTimeout(musicFallbackTimer);
+    musicFallbackTimer=setTimeout(showMusicFallback,1800);
+    playMusic();
+  }
+  function updateMusicState(playing){
+    musicPlaying=playing;
+    musicButton.setAttribute('aria-pressed',String(playing));
+    if(playing){
+      clearTimeout(musicFallbackTimer);
+      musicPlayer.classList.remove('music-fallback');
+      musicPlayer.setAttribute('aria-hidden','true');
+      musicStatus.textContent='Music playing';
+      musicButton.setAttribute('aria-label','Pause background music');
+    }else if(!musicPlayer.classList.contains('music-fallback')){
+      musicStatus.textContent='Tap for music';
+      musicButton.setAttribute('aria-label','Play background music');
+    }
+  }
   window.addEventListener('message',event=>{
     if(event.origin!=='https://www.tiktok.com'||event.source!==musicPlayer.contentWindow)return;
     if(event.data==='[tea-sdk]ready'||(event.data&&event.data.type==='onPlayerReady')){
       if(musicRequested)playMusic();
     }else if(event.data&&event.data.type==='onStateChange'){
-      musicPlaying=event.data.value===1;
+      updateMusicState(event.data.value===1);
+    }else if(event.data&&event.data.type==='onPlayerError'){
+      showMusicFallback();
     }
   });
   musicPlayer.addEventListener('load',()=>{
     if(musicRequested)playMusic();
   });
-  document.addEventListener('pointerdown',()=>{
-    if(!musicPlaying)playMusic();
-  },{capture:true});
+  document.addEventListener('pointerdown',event=>{
+    if(!musicButton.contains(event.target)&&!musicPlaying)requestMusicFromUser();
+  },{capture:true,once:true});
+  musicButton.addEventListener('click',()=>{
+    if(musicPlaying){
+      pauseMusic();
+    }else{
+      requestMusicFromUser();
+    }
+  });
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden&&!musicPlaying)playMusic();
+    if(!document.hidden&&musicRequested&&!musicPlaying)playMusic();
   });
   async function openLetter(){
     if(state!=='closed')return;
-    state='opening';openButton.disabled=true;
+    state='opening';openButton.disabled=true;musicButton.hidden=true;
     envelope.setAttribute('aria-disabled','true');
     rustle(.24);tone(110,0,.13,.03);
     await wait(260);await animateFlap('rotateX(0deg)','rotateX(-112deg)',1200);flap.classList.add('flap-behind');
@@ -761,7 +825,7 @@ button{font:inherit}
   }
   function beginHold(){
     if(state!=='closed')return;
-    playMusic();
+    requestMusicFromUser();
     clearTimeout(holdTimer);envelope.classList.add('holding');
     choiceText.textContent='KEEP HOLDING...';
     holdTimer=setTimeout(()=>{clearHold();openLetter()},850);
@@ -796,7 +860,7 @@ button{font:inherit}
   }
   function chooseYes(){
     if(state!=='closed')return;
-    playMusic();
+    requestMusicFromUser();
     choiceText.textContent='HOLD ME TO OPEN!';
     choicePrompt.classList.add('hold-mode');
     envelope.setAttribute('aria-label','Hold the envelope to open your Christmas letter');
@@ -834,7 +898,7 @@ button{font:inherit}
     setTimeout(()=>{
       intro.style.removeProperty('opacity');intro.style.removeProperty('transform');
       intro.style.removeProperty('transition');introHeading.textContent='A LITTLE CHRISTMAS SURPRISE FOR YOU...';
-      openButton.disabled=false;envelope.removeAttribute('aria-disabled');
+      openButton.disabled=false;envelope.removeAttribute('aria-disabled');musicButton.hidden=false;
       resetChoice();farewellCloseButton.disabled=false;state='closed';
     },500);
   }

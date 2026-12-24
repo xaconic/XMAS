@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{
-  --green:#082f24;--green-deep:#041d17;--red:#9f283b;--red-dark:#681526;
+  --green:#7b1727;--green-deep:#310812;--red:#b52a3d;--red-dark:#681526;
   --gold:#c99d52;--gold-light:#efd99a;--cream:#f7edda;--ink:#3d2b27;
   --ease:cubic-bezier(.22,1,.36,1)
 }
@@ -20,24 +20,24 @@ body{background:var(--green-deep);color:var(--cream);font-family:Georgia,'Times 
 button{font:inherit}
 .page{
   position:relative;width:100vw;height:100dvh;min-height:420px;overflow:hidden;isolation:isolate;
-  background:radial-gradient(ellipse at 50% 42%,rgba(40,117,83,.72) 0,rgba(8,47,36,.92) 46%,var(--green-deep) 100%);
+  background:radial-gradient(ellipse at 50% 42%,rgba(170,53,72,.72) 0,rgba(105,21,38,.92) 46%,var(--green-deep) 100%);
 }
 .page:before{
   content:'';position:absolute;inset:0;pointer-events:none;opacity:.22;
   background:
-    radial-gradient(circle at 18% 25%,rgba(197,234,207,.38) 0 1px,transparent 2px),
-    radial-gradient(circle at 75% 68%,rgba(197,234,207,.28) 0 1px,transparent 2px);
+    radial-gradient(circle at 18% 25%,rgba(255,199,204,.38) 0 1px,transparent 2px),
+    radial-gradient(circle at 75% 68%,rgba(255,199,204,.28) 0 1px,transparent 2px);
   background-size:125px 115px,180px 170px;
 }
 .page:after{
   content:'';position:absolute;z-index:1;left:-10%;right:-10%;bottom:-38px;height:92px;
   opacity:.28;pointer-events:none;
   background:
-    radial-gradient(ellipse at 10% 0,#0d4b36 0 24%,transparent 25%),
-    radial-gradient(ellipse at 28% 5%,#0d4b36 0 22%,transparent 23%),
-    radial-gradient(ellipse at 48% 0,#0d4b36 0 25%,transparent 26%),
-    radial-gradient(ellipse at 69% 5%,#0d4b36 0 22%,transparent 23%),
-    radial-gradient(ellipse at 91% 0,#0d4b36 0 25%,transparent 26%);
+    radial-gradient(ellipse at 10% 0,#8f1e32 0 24%,transparent 25%),
+    radial-gradient(ellipse at 28% 5%,#8f1e32 0 22%,transparent 23%),
+    radial-gradient(ellipse at 48% 0,#8f1e32 0 25%,transparent 26%),
+    radial-gradient(ellipse at 69% 5%,#8f1e32 0 22%,transparent 23%),
+    radial-gradient(ellipse at 91% 0,#8f1e32 0 25%,transparent 26%);
 }
 .wire{
   position:absolute;z-index:1;top:clamp(34px,7vh,80px);left:-2%;width:104%;height:45px;
@@ -73,7 +73,7 @@ button{font:inherit}
   color:var(--gold-light);font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;
   font-size:clamp(1.05rem,3.8vw,1.55rem);font-weight:700;text-align:center;
   letter-spacing:.045em;text-shadow:0 3px 18px rgba(0,0,0,.8);
-  background:linear-gradient(180deg,transparent,rgba(4,29,23,.78));
+  background:linear-gradient(180deg,transparent,rgba(49,8,18,.78));
   transition:opacity 3s ease
 }
 .song-subtitle.show{opacity:1;transform:translateX(-50%)}
@@ -94,7 +94,7 @@ button{font:inherit}
 .christmas-splash{
   position:fixed;inset:0;z-index:100;display:grid;place-items:center;
   overflow:hidden;pointer-events:none;
-  background:radial-gradient(ellipse at center,#124936 0,#082f24 48%,#041d17 100%);
+  background:radial-gradient(ellipse at center,#8f1e32 0,#5b101f 48%,#310812 100%);
   animation:splash-away 4.5s ease forwards
 }
 .christmas-splash span{
@@ -345,7 +345,7 @@ button{font:inherit}
 }
 .copy p{margin:.5em 0}
 .copy .greeting{
-  margin:.1em 0 .72em;color:#24543c;font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;
+  margin:.1em 0 .72em;color:#9f283b;font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;
   font-size:1.08em;font-weight:700;letter-spacing:.012em
 }
 .copy .closing{
@@ -358,7 +358,7 @@ button{font:inherit}
 .corner--br{right:15px;bottom:15px;transform:rotate(180deg)}.corner--bl{left:15px;bottom:15px;transform:rotate(270deg)}
 .corner:before{content:'';position:absolute;left:0;top:0;width:47px;height:47px;border-top:1px solid rgba(201,157,82,.72);border-left:1px solid rgba(201,157,82,.72);border-radius:10px 0 0}
 .corner .sprig{position:absolute;left:8px;top:18px;width:44px;height:1px;background:rgba(57,103,71,.55);transform:rotate(-39deg);transform-origin:left}
-.corner .leaf{position:absolute;width:15px;height:7px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#6f906f,#315d45);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.corner .leaf{position:absolute;width:15px;height:7px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#c13b50,#681526);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
 .corner .leaf.l1{left:15px;top:10px;transform:rotate(-22deg)}.corner .leaf.l2{left:27px;top:17px;transform:rotate(34deg)}
 .corner .leaf.l3{left:33px;top:26px;transform:rotate(-18deg)}
 .corner .berry{position:absolute;width:6px;height:6px;border-radius:50%;background:#9f283b;box-shadow:0 0 0 1px rgba(104,21,38,.3)}
@@ -501,14 +501,14 @@ button{font:inherit}
 <style>
   /* richer upper Christmas canopy */
   .page:before { background:
-    radial-gradient(circle at 18% 25%,rgba(197,234,207,.42) 0 1px,transparent 2px),
-    radial-gradient(circle at 75% 68%,rgba(197,234,207,.32) 0 1px,transparent 2px),
+    radial-gradient(circle at 18% 25%,rgba(255,199,204,.42) 0 1px,transparent 2px),
+    radial-gradient(circle at 75% 68%,rgba(255,199,204,.32) 0 1px,transparent 2px),
     radial-gradient(ellipse at 50% 2%,rgba(196,148,64,.13),transparent 34%);
     background-size:125px 115px,180px 170px,100% 100%; }
   .top-holly { position:absolute; z-index:4; top:clamp(22px,5vh,58px); width:150px; height:62px; pointer-events:none; opacity:.9; }
   .top-holly-left { left:-8px; transform:rotate(-8deg); }.top-holly-right { right:-8px; transform:scaleX(-1) rotate(-8deg); }
-  .top-holly:before { content:''; position:absolute; left:0; top:35px; width:145px; height:3px; border-radius:50%; background:linear-gradient(90deg,#315d45,#6f906f 60%,transparent); transform:rotate(-14deg); }
-  .top-holly i { position:absolute; width:45px; height:16px; border-radius:100% 0 100% 0; background:linear-gradient(135deg,#6f906f,#214d37); box-shadow:0 0 0 1px rgba(239,217,154,.18); transform:rotate(-25deg); }
+  .top-holly:before { content:''; position:absolute; left:0; top:35px; width:145px; height:3px; border-radius:50%; background:linear-gradient(90deg,#681526,#ad3045 60%,transparent); transform:rotate(-14deg); }
+  .top-holly i { position:absolute; width:45px; height:16px; border-radius:100% 0 100% 0; background:linear-gradient(135deg,#c13b50,#681526); box-shadow:0 0 0 1px rgba(239,217,154,.18); transform:rotate(-25deg); }
   .top-holly i:nth-child(1){left:25px;top:19px}.top-holly i:nth-child(2){left:57px;top:30px;transform:rotate(25deg)}
   .top-holly b { position:absolute; width:12px; height:12px; border-radius:50%; background:radial-gradient(circle at 32% 28%,#ef6a64,#851629 72%); box-shadow:0 0 8px rgba(206,52,70,.45); }
   .top-holly b:nth-child(3){left:72px;top:17px}.top-holly b:nth-child(4){left:88px;top:27px}
@@ -558,7 +558,12 @@ button{font:inherit}
 </style>
 </head>
 <body>
-<audio id="backgroundMusic" src="christmas-background.mp3" preload="auto" autoplay loop></audio>
+<audio id="backgroundMusic"
+  data-music-source="https://www.tiktok.com/@vqh102380/video/7718290946051378484"
+  preload="auto" autoplay loop>
+  <source src="christmas-background.ogg" type="audio/ogg">
+  <source src="christmas-background.mp3" type="audio/mpeg">
+</audio>
 <main class="page">
 <div class="wire" aria-hidden="true"></div>
 <div class="top-holly top-holly-left" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
@@ -572,7 +577,7 @@ button{font:inherit}
 <div class="snow" id="snow" aria-hidden="true"></div><div class="stars" id="stars" aria-hidden="true"></div>
 <div class="song-subtitle" id="songSubtitle" aria-live="polite"></div>
 <section class="experience" aria-label="Christmas letter greeting card">
-<div class="christmas-splash" aria-hidden="true"><span>HI, KAMUSTA?</span><span>HAPPY PASKO</span><span> HEHEH</span></div>
+<div class="christmas-splash" aria-hidden="true"><span>HI, YANG!</span><span>HAPPY PASKO</span><span>HEHEH</span></div>
 <div class="intro" id="intro">
   <div class="intro-content">
     <p class="eyebrow" id="introHeading">A Little Christmas Surprise for You...</p>
@@ -607,12 +612,12 @@ button{font:inherit}
       <div class="card-content">
         <header class="letter-header"><div class="stars" aria-hidden="true">✦ · ✦ · ✦</div><h1>Merry Christmas!</h1><div class="rule"></div></header>
         <div class="copy">
-          <p class="greeting">Hi, hello, Kim!</p>
-          <p>Merry Christmas! I hope your holiday is filled with genuine happiness, peaceful moments, unforgettable memories, and the warmth of the people who matter most.</p>
-          <p>Enjoy the holidays, stay safe, and may the coming year bring you growth, new opportunities, answered prayers, and beautiful surprises you never saw coming. More books to read and animes to watch for you, hehiz! And I’m really hoping for our first interaction puhon jd aiz HAHAHA. When kaya? Emz! Bitaw, I may not know that much about you yet, but I’d genuinely love to get to know you more. Hhhh.</p>
-          <p>Thank you for somehow becoming part of my little daily routine. Gina-look forward na nako kada adlaw atong tiktok streak routine HAHAHA. Bitaw, it’s a simple thing, but it’s nice having that little daily online interaction with you.</p>
-          <p>Wishing you good health, genuine happiness, and countless reasons to smile in the coming year. May life be kinder to you, and may you always find something beautiful even in the most ordinary days.</p>
-          <p>Merry Christmas and Advance Happy New Year!</p>
+          <p class="greeting">Hi, Yang!</p>
+          <p>Thank you for viewing! This is James, with nothing else but myself, just wanting to greet you a Merry, merry Christmas! Unta malinawon ug puno sa happiness ug blessings imong Pasko.</p>
+          <p>I just want you to know nga I’m genuinely grateful nga nakaila ko nimo. Honestly, I didn’t expect nga makaila kog someone like you because at first, abi jud nako’g medyo mataray ka HHH. But I’m really glad that I kinda got to know you better (Hopefully to get you know more better pa). I really appreciate having you around, too.</p>
+          <p>Caring jud diay kaayo ka as a ferson. Na feel jd nako na. And bitaw, I know nga behind that caring and sunny side of yours, naa pud kay mga silent battles nga ikaw ra ang nakahibaw. So always remember nga laban lang jud, ha? And if ever you need someone to talk to, just tell me and speak to me, my Spokeperson! Kay all ears ra jud ko nimo, bahalag sige kog “Ha?” “Ha?” usahay HAHAHAHA.</p>
+          <p>Bitaw, keep going lang jud sa life. Take things one step at a time, and don’t be too hard on yourself. Dili kinahanglan nga ma-figure out nimo tanan dayon. Life has its own timing, and sometimes, the best things happen when we least expect them. Tulog ug pahuway ug tarong always, ha? Wag kalimutan ang sarili. Success will come your way puhon, and I hope you never forget how strong and capable you are. Whatever challenges come your way, I hope you always find reasons to keep going. After all, YOLO! HAHAHA.</p>
+          <p>Enjoy your Christmas, Yang! You deserve all the good things life has to offer. Always take care of yourself.</p>
         </div>
         <div class="bottom-ornament" aria-hidden="true"><span class="pine">❧</span><span class="wax-seal">✦</span><span class="pine">❧</span></div>
       </div>
@@ -626,7 +631,7 @@ button{font:inherit}
   </div>
   <div class="farewell-copy">
     <h2>THANK YOU! HEHE</h2>
-    <p>For taking a little time to open this munting Christmas message ko para sa iyo. I hope this little message brings a smile to your face.</p>
+    <p>Sa pag gahin ug oras para mo basa sa aking munting ginawang mensahe para nimo. I'm not used and good sa writing pero unta nagustuhan mo, hehiz</p>
     <p class="again">MERRY CHRISTMAS AGAIN! ❤️</p>
     <div class="farewell-actions">
       <button class="opening-button" id="readAgainButton" type="button">Read Again</button>

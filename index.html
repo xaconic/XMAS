@@ -257,8 +257,7 @@ button{font:inherit}
 .letter-layer.closing .letter-composition{opacity:0;transform:translateY(12px) scale(.96)}
 .letter-card{
   position:relative;flex:0 0 auto;width:min(90vw,640px);height:min(84dvh,680px);max-height:calc(100dvh - 64px);
-  padding:clamp(20px,3vw,34px) clamp(22px,4vw,42px);overflow-x:hidden;overflow-y:auto;
-  overscroll-behavior:contain;scrollbar-width:none;color:var(--ink);
+  padding:clamp(20px,3vw,34px) clamp(22px,4vw,42px);overflow:hidden;color:var(--ink);
   background:
     radial-gradient(circle at 20% 15%,rgba(255,255,255,.75),transparent 28%),
     linear-gradient(115deg,rgba(255,255,255,.42),transparent 35%,rgba(187,149,89,.06)),
@@ -569,6 +568,32 @@ button{font:inherit}
     .rule{margin-bottom:.45em}
     .bottom-ornament{min-height:18px}
     .letter-composition{gap:8px}
+  }
+  @media(max-width:600px) and (max-height:620px){
+    .letter-card{height:min(88dvh,680px);max-height:calc(100dvh - 64px);padding:10px 12px 14px}
+    .copy{font-size:clamp(.65rem,2.7vw,.76rem);line-height:1.16}
+    .copy p{margin:.16em 0}
+    .copy .greeting{margin-bottom:.28em}
+    .letter-header .stars{font-size:.58rem}
+    .letter-header h1{margin:.18em 0;font-size:clamp(1.05rem,5vw,1.4rem)}
+    .rule{margin-bottom:.35em}
+    .bottom-ornament{min-height:16px;padding-top:.1em}
+    .bottom-ornament .wax-seal{width:20px;height:20px;font-size:.58rem}
+    .letter-composition{gap:6px}
+  }
+  @media(max-height:600px) and (orientation:landscape){
+    .page{min-height:100dvh}
+    .letter-card{width:min(94vw,900px);height:calc(100dvh - 64px);max-height:calc(100dvh - 64px);padding:10px 18px 12px}
+    .copy{font-size:clamp(.62rem,2.2vh,.78rem);line-height:1.12}
+    .copy p{margin:.14em 0}
+    .copy .greeting{margin-bottom:.28em}
+    .letter-header .stars{font-size:.58rem}
+    .letter-header h1{margin:.1em 0;font-size:clamp(1.05rem,4vh,1.5rem)}
+    .rule{margin-bottom:.28em}
+    .bottom-ornament{min-height:16px;padding-top:.1em}
+    .bottom-ornament .wax-seal{width:20px;height:20px;font-size:.58rem}
+    .letter-composition{gap:2px}
+    .letter-layer .close-button{padding:6px 18px}
   }
 </style>
 </head>

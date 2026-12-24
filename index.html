@@ -643,7 +643,7 @@ button{font:inherit}
     musicPlayer=$('tiktokMusic'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let state='closed',soundOn=true,audio,noCount=0;
-  let musicReady=false,musicRequested=false;
+  let musicReady=false,musicRequested=true;
   let holdTimer;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,reducedMotion.matches?20:ms));
   function ctx(){

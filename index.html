@@ -66,17 +66,6 @@ button{font:inherit}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
 .star{top:calc(10% + var(--top));color:var(--gold-light);animation:drift var(--d) ease-in-out var(--delay) infinite alternate}
 @keyframes drift{to{transform:translate3d(var(--drift),24px,0) rotate(30deg) scale(1.3);opacity:.25}}
-.song-subtitle{
-  position:absolute;left:50%;bottom:0;z-index:32;
-  width:100%;padding:10px 18px 18px;
-  opacity:0;pointer-events:none;transform:translateX(-50%);
-  color:var(--gold-light);font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;
-  font-size:clamp(1.05rem,3.8vw,1.55rem);font-weight:700;text-align:center;
-  letter-spacing:.045em;text-shadow:0 3px 18px rgba(0,0,0,.8);
-  background:linear-gradient(180deg,transparent,rgba(49,8,18,.78));
-  transition:opacity 3s ease
-}
-.song-subtitle.show{opacity:1;transform:translateX(-50%)}
 .experience{position:relative;z-index:5;display:grid;place-items:center;width:100%;height:100%}
 .intro{
   position:absolute;inset:0;display:grid;place-items:center;
@@ -259,15 +248,17 @@ button{font:inherit}
 }
 .letter-layer.active{opacity:1;pointer-events:auto}
 .letter-composition{
-  display:flex;flex-direction:column;align-items:center;gap:20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  width:100%;max-height:100%;
   opacity:0;transform:translateY(20px) scale(.96);
   transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)
 }
 .letter-layer.visible .letter-composition{opacity:1;transform:translateY(0) scale(1)}
 .letter-layer.closing .letter-composition{opacity:0;transform:translateY(12px) scale(.96)}
 .letter-card{
-  position:relative;width:min(86vw,620px);height:min(84dvh,680px);
-  padding:clamp(24px,4vw,42px) clamp(26px,5vw,52px);overflow:hidden;color:var(--ink);
+  position:relative;width:min(90vw,640px);height:min(84dvh,680px);max-height:calc(100dvh - 64px);
+  padding:clamp(20px,3vw,34px) clamp(22px,4vw,42px);overflow-x:hidden;overflow-y:auto;
+  overscroll-behavior:contain;scrollbar-color:rgba(159,40,59,.55) transparent;scrollbar-width:thin;color:var(--ink);
   background:
     radial-gradient(circle at 20% 15%,rgba(255,255,255,.75),transparent 28%),
     linear-gradient(115deg,rgba(255,255,255,.42),transparent 35%,rgba(187,149,89,.06)),
@@ -320,7 +311,7 @@ button{font:inherit}
     radial-gradient(circle at 83% 72%,rgba(99,66,31,.07) 0 1px,transparent 1.5px);
   background-size:33px 29px,41px 37px;opacity:.6
 }
-.card-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:stretch}
+.card-content{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;align-items:stretch}
 .letter-header{text-align:center}
 .letter-header .stars{
   position:static;display:block;width:auto;height:auto;overflow:visible;
@@ -341,9 +332,9 @@ button{font:inherit}
 .rule:before{left:-14px}.rule:after{right:-14px}
 .copy{
   font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;
-  font-size:clamp(.78rem,1.7vw,.94rem);line-height:1.34;text-align:left
+  font-size:clamp(.82rem,1.5vw,.98rem);line-height:1.36;text-align:left
 }
-.copy p{margin:.5em 0}
+.copy p{margin:.42em 0}
 .copy .greeting{
   margin:.1em 0 .72em;color:#9f283b;font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive;
   font-size:1.08em;font-weight:700;letter-spacing:.012em
@@ -454,8 +445,8 @@ button{font:inherit}
   .choice-text{font-size:clamp(.95rem,4.5vw,1.25rem)}
   .choice-actions{width:min(82vw,240px)}
   .ornament{transform:scale(.75)}
-  .letter-card{width:min(88vw,350px);height:min(84dvh,620px);padding:20px 18px}
-  .copy{font-size:clamp(.72rem,3.4vw,.82rem);line-height:1.28}.copy p{margin:.38em 0}
+  .letter-card{width:min(90vw,520px);height:min(84dvh,680px);max-height:calc(100dvh - 64px);padding:18px 20px}
+  .copy{font-size:clamp(.8rem,3.2vw,.92rem);line-height:1.32}.copy p{margin:.38em 0}
   .copy .greeting{margin-bottom:.55em}
   .letter-header h1{font-size:clamp(1.35rem,6vw,1.85rem)}
   .letter-header .stars{font-size:.65rem}.rule{margin-bottom:.65em}
@@ -464,7 +455,7 @@ button{font:inherit}
   .corner--br{transform:scale(.82) rotate(180deg);transform-origin:bottom right}
   .corner--bl{transform:scale(.82) rotate(270deg);transform-origin:bottom left}
   .bottom-ornament{min-height:20px}
-  .letter-composition{gap:16px}
+  .letter-composition{gap:10px}
   .farewell-copy{width:min(92vw,560px)}
   .farewell h2{margin:.12em 0 .28em;font-size:clamp(2rem,10vw,3.1rem)}
   .farewell p{margin:.42em auto;font-size:clamp(.82rem,3.8vw,.98rem);line-height:1.48}
@@ -484,12 +475,12 @@ button{font:inherit}
   .intro-content{gap:8px}
   .envelope{width:min(68vw,310px)}
   .choice-actions{height:50px}
-  .letter-card{height:82dvh;padding:14px 18px}
-  .copy{font-size:.58rem;line-height:1.12}.copy p{margin:.22em 0}
+  .letter-card{height:76dvh;max-height:calc(100dvh - 58px);padding:12px 16px}
+  .copy{font-size:.76rem;line-height:1.24}.copy p{margin:.3em 0}
   .letter-header h1{margin:.18em 0;font-size:1.2rem}.rule{margin-bottom:.38em}
   .bottom-ornament{min-height:17px;padding-top:.1em}
   .close-button{padding:8px 18px}
-  .letter-composition{gap:16px}
+  .letter-composition{gap:8px}
 }
 @media(max-width:600px) and (orientation:portrait){
   .christmas-splash span{font-size:min(10.5vw,4.2rem)}
@@ -542,28 +533,28 @@ button{font:inherit}
   .opening-button:hover,.close-button:hover,.no-button:hover{filter:brightness(1.08);box-shadow:0 12px 28px rgba(0,0,0,.3),0 0 18px rgba(239,217,154,.18)}
   .opening-button:active,.close-button:active,.no-button:active{transform:translateY(1px) scale(.96);filter:brightness(.96)}
   .opening-button:focus-visible,.close-button:focus-visible,.no-button:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
-  .copy { font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive; font-size:clamp(.86rem,2vw,1.08rem); line-height:1.42; letter-spacing:.005em; }
+  .copy { font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive; font-size:clamp(.82rem,1.5vw,.98rem); line-height:1.36; letter-spacing:.005em; }
   .copy .greeting { font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive; font-size:1.08em; }
   .copy .closing { font-family:'Patrick Hand','Segoe Print','Bradley Hand',cursive; font-size:1.12em; }
-  .letter-card { height:min(84dvh,680px); }
-  .copy { font-size:clamp(.94rem,2vw,1.08rem); line-height:1.48; }
-  .copy p { margin:.58em 0; }
+  .letter-card { height:min(84dvh,680px); max-height:calc(100dvh - 64px); }
+  .copy { font-size:clamp(.82rem,1.5vw,.98rem); line-height:1.36; }
+  .copy p { margin:.42em 0; }
   .copy .closing { margin-top:.65em; padding-top:.35em; }
   .farewell-copy { position:relative; z-index:3; opacity:1; }
   .farewell-copy h2,.farewell-copy p { position:relative; z-index:5; display:block; opacity:1!important; color:var(--cream); transform:none!important; animation:none!important; }
   html,body,.page,.page * { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
   img { -webkit-user-drag:none; user-drag:none; }
-  @media(max-width:600px){.letter-card{height:min(84dvh,620px)}.copy{font-size:clamp(.72rem,3.4vw,.82rem);line-height:1.28}.copy p{margin:.38em 0}}
+  @media(max-width:600px){.letter-card{height:min(84dvh,680px);max-height:calc(100dvh - 64px)}.copy{font-size:clamp(.8rem,3.2vw,.92rem);line-height:1.32}.copy p{margin:.38em 0}}
   @media(max-width:600px){.top-holly{transform:scale(.78);transform-origin:top left}.top-holly-right{transform:scaleX(-1) scale(.78);transform-origin:top right}.hanging-star-left{left:10%}.hanging-star-right{right:10%}.farewell{justify-content:flex-start;padding-top:clamp(28px,7vh,58px)}.farewell .bouquet{width:min(58vw,220px);margin-bottom:8px}.farewell-copy{width:min(94vw,560px)}}
 </style>
 </head>
 <body>
-<audio id="backgroundMusic"
-  data-music-source="https://www.tiktok.com/@vqh102380/video/7718290946051378484"
-  preload="auto" autoplay loop>
-  <source src="christmas-background.ogg" type="audio/ogg">
-  <source src="christmas-background.mp3" type="audio/mpeg">
-</audio>
+<iframe id="tiktokMusic" title="Christmas background music"
+  src="https://www.tiktok.com/player/v1/7718290946051378484?autoplay=1&amp;loop=1&amp;controls=0&amp;music_info=0&amp;description=0"
+  allow="autoplay; encrypted-media; picture-in-picture"
+  data-tiktok-url="https://www.tiktok.com/@vqh102380/video/7718290946051378484"
+  style="position:fixed;width:1px;height:1px;left:-2px;bottom:-2px;border:0;opacity:0;pointer-events:none"
+  aria-hidden="true"></iframe>
 <main class="page">
 <div class="wire" aria-hidden="true"></div>
 <div class="top-holly top-holly-left" aria-hidden="true"><i></i><i></i><b></b><b></b></div>
@@ -575,7 +566,6 @@ button{font:inherit}
 <i class="bulb" style="--color:#D6B36A;--delay:-.4s"></i><i class="bulb" style="--color:#A51F32;--delay:-1.5s"></i>
 <div class="ornament gold" aria-hidden="true"></div><div class="ornament red" aria-hidden="true"></div>
 <div class="snow" id="snow" aria-hidden="true"></div><div class="stars" id="stars" aria-hidden="true"></div>
-<div class="song-subtitle" id="songSubtitle" aria-live="polite"></div>
 <section class="experience" aria-label="Christmas letter greeting card">
 <div class="christmas-splash" aria-hidden="true"><span>HI, YANG!</span><span>HAPPY PASKO</span><span>HEHEH</span></div>
 <div class="intro" id="intro">
@@ -626,8 +616,8 @@ button{font:inherit}
   </div>
 </div>
 <div class="farewell" id="farewell" aria-hidden="true">
-  <div class="bouquet" aria-label="A cute ube flower bouquet" role="img">
-    <img src="ube-bouquet.png" alt="Purple ube flower bouquet">
+  <div class="bouquet" aria-label="Cat holding a shawarma" role="img">
+    <img src="cat-shawarma.png" alt="A cat holding a shawarma wrap">
   </div>
   <div class="farewell-copy">
     <h2>THANK YOU! HEHE</h2>
@@ -650,9 +640,10 @@ button{font:inherit}
     noButton=$('noButton'),choiceText=$('choiceText'),choiceActions=$('choiceActions'),
     choicePrompt=$('choicePrompt'),introHeading=$('introHeading'),
     farewellCloseButton=$('farewellCloseButton'),
-    backgroundMusic=$('backgroundMusic'),songSubtitle=$('songSubtitle'),
+    musicPlayer=$('tiktokMusic'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let state='closed',soundOn=true,audio,noCount=0;
+  let musicReady=false,musicRequested=false;
   let holdTimer;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,reducedMotion.matches?20:ms));
   function ctx(){
@@ -685,19 +676,17 @@ button{font:inherit}
     });
     return animation.finished.catch(()=>{});
   }
-  function startMusic(){
-    backgroundMusic.volume=.32;
-    backgroundMusic.muted=false;
-    backgroundMusic.play().catch(error=>console.error('Unable to play background music:',error));
-    backgroundMusic.removeEventListener('timeupdate',syncSubtitle);
-    backgroundMusic.addEventListener('timeupdate',syncSubtitle);
+  function playMusic(){
+    musicRequested=true;
+    if(musicReady)musicPlayer.contentWindow.postMessage({type:'play',value:'','x-tiktok-player':true},'*');
   }
-  function syncSubtitle(){
-    const t=backgroundMusic.currentTime;
-    const show=t>=49&&t<57;
-    songSubtitle.textContent=show?'YOU':'';
-    songSubtitle.classList.toggle('show',show);
-  }
+  window.addEventListener('message',event=>{
+    if(event.origin!=='https://www.tiktok.com'||event.source!==musicPlayer.contentWindow)return;
+    if(event.data==='[tea-sdk]ready'||(event.data&&event.data.type==='onPlayerReady')){
+      musicReady=true;
+      if(musicRequested)playMusic();
+    }
+  });
   async function openLetter(){
     if(state!=='closed')return;
     state='opening';openButton.disabled=true;
@@ -712,6 +701,7 @@ button{font:inherit}
   }
   function beginHold(){
     if(state!=='closed')return;
+    playMusic();
     clearTimeout(holdTimer);envelope.classList.add('holding');
     choiceText.textContent='KEEP HOLDING...';
     holdTimer=setTimeout(()=>{clearHold();openLetter()},850);
@@ -746,6 +736,7 @@ button{font:inherit}
   }
   function chooseYes(){
     if(state!=='closed')return;
+    playMusic();
     choiceText.textContent='HOLD ME TO OPEN!';
     choicePrompt.classList.add('hold-mode');
     envelope.setAttribute('aria-label','Hold the envelope to open your Christmas letter');
@@ -795,7 +786,6 @@ button{font:inherit}
     openButton.disabled=false;envelope.removeAttribute('aria-disabled');
     state='closed';openLetter();
   }
-  startMusic();
   openButton.addEventListener('click',chooseYes);
   noButton.addEventListener('click',handleNo);
   envelope.addEventListener('pointerdown',beginHold);

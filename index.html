@@ -381,9 +381,10 @@ button{font:inherit}
 }
 .music-toggle{
   position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:40;
-  min-height:40px;padding:8px 13px;border:1px solid var(--gold);border-radius:999px;
+  width:42px;height:42px;padding:8px;border:1px solid var(--gold);border-radius:50%;
   color:var(--cream);background:linear-gradient(180deg,#92263a,#681526);
-  box-shadow:0 6px 18px rgba(0,0,0,.32);font-size:.72rem;font-weight:700;letter-spacing:.03em;
+  box-shadow:0 6px 18px rgba(0,0,0,.32);font-size:1rem;font-weight:700;
+  display:grid;place-items:center;
   cursor:pointer;touch-action:manipulation
 }
 .music-toggle:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
@@ -621,7 +622,7 @@ button{font:inherit}
   style="position:fixed;width:1px;height:1px;left:-2px;bottom:-2px;border:0;opacity:0;pointer-events:none"
   aria-hidden="true"></iframe>
 <button id="musicButton" class="music-toggle" type="button" aria-label="Play background music" aria-pressed="false">
-  <span aria-hidden="true">♫</span> <span id="musicStatus" aria-live="polite">Tap for music</span>
+  <span aria-hidden="true">♫</span>
 </button>
 <main class="page">
 <div class="wire" aria-hidden="true"></div>
@@ -709,7 +710,7 @@ button{font:inherit}
     choicePrompt=$('choicePrompt'),introHeading=$('introHeading'),
     farewellCloseButton=$('farewellCloseButton'),
     musicPlayer=$('tiktokMusic'),
-    musicButton=$('musicButton'),musicStatus=$('musicStatus'),
+    musicButton=$('musicButton'),
     reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let state='closed',soundOn=true,audio,noCount=0;
   let musicRequested=true,musicPlaying=false,userRequestedMusic=false,musicFallbackTimer;
@@ -758,14 +759,12 @@ button{font:inherit}
     if(!userRequestedMusic||musicPlaying)return;
     musicPlayer.classList.add('music-fallback');
     musicPlayer.setAttribute('aria-hidden','false');
-    musicStatus.textContent='Tap player to start';
     musicButton.setAttribute('aria-label','Start music in the TikTok player');
   }
   function requestMusicFromUser(){
     userRequestedMusic=true;
     musicPlayer.classList.remove('music-fallback');
     musicPlayer.setAttribute('aria-hidden','true');
-    musicStatus.textContent='Starting music...';
     musicButton.setAttribute('aria-label','Starting background music');
     clearTimeout(musicFallbackTimer);
     musicFallbackTimer=setTimeout(showMusicFallback,1800);
@@ -778,10 +777,8 @@ button{font:inherit}
       clearTimeout(musicFallbackTimer);
       musicPlayer.classList.remove('music-fallback');
       musicPlayer.setAttribute('aria-hidden','true');
-      musicStatus.textContent='Music playing';
       musicButton.setAttribute('aria-label','Pause background music');
     }else if(!musicPlayer.classList.contains('music-fallback')){
-      musicStatus.textContent='Tap for music';
       musicButton.setAttribute('aria-label','Play background music');
     }
   }
